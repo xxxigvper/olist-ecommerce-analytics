@@ -10,14 +10,14 @@
 | 31–60 | 261 | 723 | 1.04% |
 | 61–90 | 182 | 905 | 1.30% |
 
-Rates use the same 69,396 buyers throughout. The chart uses only the 905 returners. The other 68,491 buyers had no observed return within 90 days and may have returned later.
+Rates use the same 69,406 buyers throughout. The chart uses only the 905 returners. The other 68,501 buyers had no observed return within 90 days and may have returned later.
 
 ## Did repeat purchasing improve as the customer base expanded?
 
 | First observed purchase | Buyers | Returned by day 90 | Rate |
 |---|---:|---:|---:|
-| Jan–Apr 2017 | 7,090 | 83 | 1.17% |
-| Jan–Apr 2018 | 26,487 | 324 | 1.22% |
+| Jan–Apr 2017 | 7,104 | 83 | 1.17% |
+| Jan–Apr 2018 | 26,486 | 324 | 1.22% |
 
 The count of returning buyers nearly quadrupled, but the rate moved by only 0.05 percentage points. Compare the same four calendar months because May 2018 contains only two eligible acquisition dates. Pool counts before dividing to avoid overweighting small cohorts.
 
@@ -29,6 +29,6 @@ Randomize first-time buyers after their first order into a complementary-product
 
 - Match order items to customers by customer_id. Identify people by customer_unique_id and deduplicate purchase dates before ranking. Multiple orders on one day count as one purchase occasion.
 - Use the first observed date in the available history. Include dates through May 2, 2018 so each buyer has 90 days of follow-up through July 31, 2018. Exclude partial August.
-- Keep rows with is_missing_order_info = 0. Earlier purchases outside the dataset and missing orders can affect who appears to be a first-time buyer.
+- Use delivered orders with matched headers. Earlier purchases outside the dataset and missing orders can affect who appears to be a first-time buyer.
 
 [Window query](../sql/04_repeat.sql) · [Window extract](../data/04_repeat.csv) · [Monthly cohort query](../sql/04_cohorts.sql) · [Monthly cohort extract](../data/04_cohorts.csv)

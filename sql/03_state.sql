@@ -6,7 +6,7 @@ WITH sales AS (
            SUM(f.price) AS revenue
     FROM olist_ecommerce.fact_order_items f
     JOIN olist_ecommerce.dim_customer c USING (customer_id)
-    WHERE f.is_missing_order_info = 0
+    WHERE f.is_missing_order_info = 0 AND f.order_status = 'delivered'
       AND YEAR(f.purchase_date) IN (2017, 2018)
       AND MONTH(f.purchase_date) <= 6
     GROUP BY c.customer_state, YEAR(f.purchase_date)

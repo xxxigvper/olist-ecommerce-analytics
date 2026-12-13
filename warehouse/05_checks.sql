@@ -64,11 +64,13 @@ SELECT 'fact_reviews.date_key' AS fact_key, 'dim_date' AS dimension_table,
        SUM(f.date_key IS NOT NULL AND d.date_key IS NULL) AS unmatched_rows
 FROM fact_reviews f LEFT JOIN dim_date d ON f.date_key = d.date_key;
 
--- The item sequence is only available in staging. NULL keys also fail these checks.
+-- Check item sequence in staging and facts. NULL keys also fail these checks.
 
 SELECT 'stg_orders' AS source_table, COUNT(*) - COUNT(DISTINCT order_id) AS excess_or_null_keys FROM stg_orders
 UNION ALL
 SELECT 'stg_order_items' AS source_table, COUNT(*) - COUNT(DISTINCT order_id, order_item_id) AS excess_or_null_keys FROM stg_order_items
+UNION ALL
+SELECT 'fact_order_items', COUNT(*) - COUNT(DISTINCT order_id, order_item_id) FROM fact_order_items
 UNION ALL
 SELECT 'fact_payments' AS source_table, COUNT(*) - COUNT(DISTINCT order_id, payment_sequential) AS excess_or_null_keys FROM fact_payments
 UNION ALL
@@ -82,7 +84,7 @@ SELECT COUNT(*) AS eligible_lines,
 FROM fact_order_items f
 LEFT JOIN dim_product p USING (product_id)
 LEFT JOIN dim_seller s USING (seller_id)
-WHERE f.is_missing_order_info = 0;
+WHERE f.is_missing_order_info = 0 AND f.order_status = 'delivered';
 
 -- Compare these counts with distinct IDs from the corresponding cleaned files.
 SELECT 'orders' AS entity, COUNT(*) AS staged_rows, COUNT(DISTINCT order_id) AS distinct_ids FROM stg_orders

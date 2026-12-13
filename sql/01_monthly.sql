@@ -2,7 +2,7 @@
 WITH daily AS (
     SELECT purchase_date, SUM(price) AS day_sales
     FROM olist_ecommerce.fact_order_items
-    WHERE is_missing_order_info = 0
+    WHERE is_missing_order_info = 0 AND order_status = 'delivered'
     GROUP BY purchase_date
 ), peaks AS (
     SELECT *, ROW_NUMBER() OVER (

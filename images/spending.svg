@@ -24,28 +24,28 @@
 <polyline points="808.0,145.0 808.0,400.0" fill="none" stroke="#d1dce4" stroke-width="1"/>
 <text x="808.0" y="426.0" fill="#526779" text-anchor="middle" font-size="15" font-weight="400">155</text>
 <text x="34.0" y="175.0" fill="#152f48" text-anchor="start" font-size="17" font-weight="400">São Paulo</text>
-<polyline points="436.0,170.0 323.5,170.0" fill="none" stroke="#152f48" stroke-width="2"/>
-<circle cx="436.0" cy="170.0" r="7" fill="#3264a3"><title></title></circle>
-<circle cx="323.5" cy="170.0" r="7" fill="#007562"><title></title></circle>
-<text x="914.0" y="176.0" fill="#b54426" text-anchor="end" font-size="18" font-weight="700">-5.92</text>
+<polyline points="435.6,170.0 323.7,170.0" fill="none" stroke="#152f48" stroke-width="2"/>
+<circle cx="435.6" cy="170.0" r="7" fill="#3264a3"><title></title></circle>
+<circle cx="323.7" cy="170.0" r="7" fill="#007562"><title></title></circle>
+<text x="914.0" y="176.0" fill="#b54426" text-anchor="end" font-size="18" font-weight="700">-5.89</text>
 <text x="34.0" y="227.0" fill="#152f48" text-anchor="start" font-size="17" font-weight="400">Minas Gerais</text>
-<polyline points="351.6,222.0 535.7,222.0" fill="none" stroke="#152f48" stroke-width="2"/>
-<circle cx="351.6" cy="222.0" r="7" fill="#3264a3"><title></title></circle>
-<circle cx="535.7" cy="222.0" r="7" fill="#007562"><title></title></circle>
-<text x="914.0" y="228.0" fill="#007562" text-anchor="end" font-size="18" font-weight="700">+9.69</text>
+<polyline points="349.9,222.0 536.1,222.0" fill="none" stroke="#152f48" stroke-width="2"/>
+<circle cx="349.9" cy="222.0" r="7" fill="#3264a3"><title></title></circle>
+<circle cx="536.1" cy="222.0" r="7" fill="#007562"><title></title></circle>
+<text x="914.0" y="228.0" fill="#007562" text-anchor="end" font-size="18" font-weight="700">+9.80</text>
 <text x="34.0" y="279.0" fill="#152f48" text-anchor="start" font-size="17" font-weight="400">Rio de Janeiro</text>
-<polyline points="722.1,274.0 568.2,274.0" fill="none" stroke="#152f48" stroke-width="2"/>
-<circle cx="722.1" cy="274.0" r="7" fill="#3264a3"><title></title></circle>
+<polyline points="720.8,274.0 568.2,274.0" fill="none" stroke="#152f48" stroke-width="2"/>
+<circle cx="720.8" cy="274.0" r="7" fill="#3264a3"><title></title></circle>
 <circle cx="568.2" cy="274.0" r="7" fill="#007562"><title></title></circle>
-<text x="914.0" y="280.0" fill="#b54426" text-anchor="end" font-size="18" font-weight="700">-8.10</text>
+<text x="914.0" y="280.0" fill="#b54426" text-anchor="end" font-size="18" font-weight="700">-8.03</text>
 <text x="34.0" y="331.0" fill="#152f48" text-anchor="start" font-size="17" font-weight="400">Paraná</text>
 <polyline points="535.4,326.0 600.1,326.0" fill="none" stroke="#152f48" stroke-width="2"/>
 <circle cx="535.4" cy="326.0" r="7" fill="#3264a3"><title></title></circle>
 <circle cx="600.1" cy="326.0" r="7" fill="#007562"><title></title></circle>
 <text x="914.0" y="332.0" fill="#007562" text-anchor="end" font-size="18" font-weight="700">+3.41</text>
 <text x="34.0" y="383.0" fill="#152f48" text-anchor="start" font-size="17" font-weight="400">Rio Grande do Sul</text>
-<polyline points="490.7,378.0 531.5,378.0" fill="none" stroke="#152f48" stroke-width="2"/>
-<circle cx="490.7" cy="378.0" r="7" fill="#3264a3"><title></title></circle>
+<polyline points="497.0,378.0 531.5,378.0" fill="none" stroke="#152f48" stroke-width="2"/>
+<circle cx="497.0" cy="378.0" r="7" fill="#3264a3"><title></title></circle>
 <circle cx="531.5" cy="378.0" r="7" fill="#007562"><title></title></circle>
-<text x="914.0" y="384.0" fill="#007562" text-anchor="end" font-size="18" font-weight="700">+2.15</text>
+<text x="914.0" y="384.0" fill="#007562" text-anchor="end" font-size="18" font-weight="700">+1.82</text>
 </g></svg>

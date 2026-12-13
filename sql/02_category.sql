@@ -1,11 +1,11 @@
 -- Full-history category ranking and comparable Jan-Jun growth in one extract.
 WITH items AS (
-    SELECT COALESCE(p.product_category_name_english,'unknown') AS category,
+    SELECT COALESCE(NULLIF(TRIM(p.product_category_name_english),''),'unknown') AS category,
            f.order_id, f.product_id, f.seller_id, f.price, f.freight_value,
            CASE WHEN MONTH(f.purchase_date) <= 6 THEN YEAR(f.purchase_date) END AS h1
     FROM olist_ecommerce.fact_order_items f
     LEFT JOIN olist_ecommerce.dim_product p USING (product_id)
-    WHERE f.is_missing_order_info = 0
+    WHERE f.is_missing_order_info = 0 AND f.order_status = 'delivered'
 ), sales AS (
     SELECT category, COUNT(DISTINCT order_id) AS total_orders,
            COUNT(DISTINCT product_id) AS total_products,

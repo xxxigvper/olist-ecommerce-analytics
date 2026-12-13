@@ -3,7 +3,9 @@ USE olist_ecommerce;
 CREATE TABLE fact_order_items AS
 SELECT
      oi.order_id
+    ,oi.order_item_id
     ,o.customer_id
+    ,o.order_status
     ,oi.product_id
     ,oi.seller_id
     ,DATE(o.order_purchase_timestamp) AS purchase_date
@@ -26,6 +28,7 @@ CREATE TABLE fact_payments AS
 SELECT
      p.order_id
     ,o.customer_id
+    ,o.order_status
     ,DATE(o.order_purchase_timestamp) AS date_key
     ,p.payment_sequential
     ,p.payment_type
@@ -46,6 +49,7 @@ SELECT
      r.review_id
     ,r.order_id
     ,o.customer_id
+    ,o.order_status
     ,DATE(o.order_purchase_timestamp) AS date_key
     ,r.review_score
     ,r.review_comment_title

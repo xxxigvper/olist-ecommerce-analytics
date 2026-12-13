@@ -3,7 +3,7 @@ WITH visits AS (
     SELECT DISTINCT c.customer_unique_id, f.purchase_date
     FROM olist_ecommerce.fact_order_items f
     JOIN olist_ecommerce.dim_customer c USING (customer_id)
-    WHERE f.is_missing_order_info = 0
+    WHERE f.is_missing_order_info = 0 AND f.order_status = 'delivered'
       AND f.purchase_date <= '2018-07-31'
 ), ranked AS (
     SELECT customer_unique_id, purchase_date,

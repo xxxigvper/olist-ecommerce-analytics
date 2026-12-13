@@ -1,12 +1,12 @@
 # Olist | Sales growth and repeat purchases
 
-**Product revenue grew 181.86% year over year in the first half of 2018. Did buyers also return more often?** Among buyers first observed in January–April, 90-day repeat purchase rates were similar in 2017 (1.17%) and 2018 (1.22%). The number of buyers in those cohorts grew from 7,090 to 26,487.
+**Product revenue grew 181.61% year over year in the first half of 2018. Did buyers also return more often?** Among buyers first observed in January–April, 90-day repeat purchase rates were similar in 2017 (1.17%) and 2018 (1.22%). The number of buyers in those cohorts grew from 7,104 to 26,486.
 
 ## Data preparation
 
 [Executed Python notebook](notebook/data_cleansing.ipynb) · [Setup and before/after counts](notebook/README.md) · [MySQL build scripts](warehouse/)
 
-The notebook converts nine raw CSVs into eight local exports. It parses timestamps, derives delivery measures and translates product categories. All six source relationship checks passed. A separate comparison with MySQL found missing records in staging, so the historical analyses use the coverage described in the [warehouse audit](warehouse/README.md#data-quality-findings).
+The notebook converts nine raw CSVs into eight local exports. It parses timestamps, derives delivery measures and translates product categories. All six source relationship checks passed. After restoring missing orders, sellers and products, all seven MySQL staging tables matched the cleaned exports. See the [warehouse audit](warehouse/README.md#data-quality-findings).
 
 ## Analysis guide
 
@@ -35,13 +35,13 @@ erDiagram
 
 [Table definitions and validation](warehouse/README.md) · [DBML for dbdiagram.io](model/olist.dbml) · [Build SQL](warehouse/)
 
-**Coverage warning.** The current seller dimension covers 309 of 3,095 seller IDs in the item fact. Seller location comparisons require a corrected load. The geographic analysis uses customer state.
+All 3,095 seller IDs match the seller dimension. Q3 groups sales by customer state.
 
 ## Data and scope
 
 The [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) feeds a local MySQL 8 warehouse. These exports cover September 2016 through August 2018. August is partial. Missing months have no imputed sales. The monthly query leaves growth blank if the preceding calendar month is absent.
 
-The sales marts count R$13,219,045.68 in item prices from 110,180 lines with matched order information. The filter excludes 2,470 of 112,650 lines without an order match. Freight is included only in the project’s GMV measure. Product sales do not measure platform earnings. The matching rule does not require delivered status. Orders containing multiple categories can appear in more than one category.
+The warehouse retains all order statuses. Q1–Q4 use purchase dates for delivered orders. The 96,478 delivered orders contain 110,197 lines worth R$13,221,498.11 in product sales. Adding freight gives R$15,419,773.75 in GMV. Product sales differ from platform earnings. A single order may span categories.
 
 ## Reproduce
 
@@ -53,4 +53,4 @@ The sales marts count R$13,219,045.68 in item prices from 110,180 lines with mat
 MYSQL_LOGIN_PATH=chatgpt python3 refresh.py
 ```
 
-The [refresh script](refresh.py) exports five aggregate CSVs and rebuilds six SVGs with [chart functions](charts.py). It compares category revenue with monthly revenue, state totals with first-half sales and orders, and cohort totals with each cumulative return count. The written findings describe the original snapshot and need review after a data refresh.
+The [refresh script](refresh.py) exports five aggregate CSVs and rebuilds six SVGs with [chart functions](charts.py). It compares category revenue with monthly revenue, state totals with first-half sales and orders, and cohort totals with each cumulative return count. The written findings describe the delivered-order snapshot and need review after a data refresh.

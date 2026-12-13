@@ -38,7 +38,9 @@ Table dim_seller {
 
 Table fact_order_items {
   order_id varchar(50)
+  order_item_id int
   customer_id varchar(50)
+  order_status varchar(50)
   product_id varchar(50)
   seller_id varchar(50)
   purchase_date date
@@ -48,12 +50,13 @@ Table fact_order_items {
   delay_days int
   is_delayed int
   is_missing_order_info int [not null]
-  Note: 'One item line. The source order_item_id is absent from this fact.'
+  Note: 'One item line. Keyed by order_id and order_item_id.'
 }
 
 Table fact_payments {
   order_id varchar(50)
   customer_id varchar(50)
+  order_status varchar(50)
   date_key date
   payment_sequential int
   payment_type varchar(50)
@@ -67,6 +70,7 @@ Table fact_reviews {
   review_id varchar(50)
   order_id varchar(50)
   customer_id varchar(50)
+  order_status varchar(50)
   date_key date
   review_score int
   review_comment_title text
