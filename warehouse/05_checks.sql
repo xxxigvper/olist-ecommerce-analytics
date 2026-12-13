@@ -92,3 +92,12 @@ UNION ALL
 SELECT 'products', COUNT(*), COUNT(DISTINCT product_id) FROM stg_products
 UNION ALL
 SELECT 'sellers', COUNT(*), COUNT(DISTINCT seller_id) FROM stg_sellers;
+
+-- Both counts should be zero. Preserve physical measurements as observed.
+SELECT SUM(NOT (d.product_category_name <=> COALESCE(NULLIF(TRIM(p.product_category_name),''),'unknown'))
+        OR NOT (d.product_category_name_english <=> COALESCE(NULLIF(TRIM(p.product_category_name_english),''),'unknown'))) AS category_mismatches,
+       SUM(NOT (d.product_weight_g <=> p.product_weight_g)
+        OR NOT (d.product_length_cm <=> p.product_length_cm)
+        OR NOT (d.product_height_cm <=> p.product_height_cm)
+        OR NOT (d.product_width_cm <=> p.product_width_cm)) AS measurement_mismatches
+FROM stg_products p JOIN dim_product d USING (product_id);

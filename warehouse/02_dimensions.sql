@@ -30,8 +30,8 @@ ALTER TABLE dim_date ADD PRIMARY KEY (date_key);
 CREATE TABLE dim_product AS
 SELECT
      product_id
-    ,product_category_name
-    ,product_category_name_english
+    ,COALESCE(NULLIF(TRIM(product_category_name), ''), 'unknown') AS product_category_name
+    ,COALESCE(NULLIF(TRIM(product_category_name_english), ''), 'unknown') AS product_category_name_english
     ,product_weight_g
     ,product_length_cm
     ,product_height_cm

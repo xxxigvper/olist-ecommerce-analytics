@@ -1,12 +1,21 @@
 # Olist | Sales growth, customer experience and seller performance
 
-**Product revenue grew 181.61% year over year in the first half of 2018. Did buyers also return more often?** Among buyers first observed in January–April, 90-day repeat purchase rates were similar in 2017 (1.17%) and 2018 (1.22%). The number of buyers in those cohorts grew from 7,104 to 26,486.
+[Download interactive dashboard](https://github.com/xxxigvper/Personal-Project/raw/refs/heads/main/dashboard/index.html) · [Data dictionary](docs/data_dictionary.md) · [KPI dictionary](docs/kpi_dictionary.md) · [All ten analyses](#analysis-guide)
 
-**Where should operations start?** Just 5.08% of measured deliveries took more than 29.15 days and accounted for 57.64% of late orders. Of 21 high-revenue sellers flagged for low ratings, 16 still crossed the threshold when only responses after receipt were counted.
+## Executive summary
 
-[Explore delivery times](docs/06_delivery.md) · [Check the role of review timing](docs/07_reviews.md) · [See the seller shortlist](docs/09_sellers.md)
+**Order volume drove growth.** Across 96,478 delivered orders, product sales reached R$13.22M. Comparing the first halves of 2017 and 2018, orders rose 189.05% while average order value fell 2.57%. The immediate priorities are to prevent late deliveries and test whether high-spending buyers will return.
 
-![Share of low ratings by delay and response timing](images/07_reviews.png)
+| Decision | Evidence | Next step |
+|---|---|---|
+| Plan fulfillment capacity | [H1 sales grew 181.61%](docs/01_revenue_gmv_analysis.md). São Paulo contributed 42.22% of the increase. | Plan staffing around order peaks and monitor dispatch times. |
+| Test a return campaign | [905 of 69,406 buyers](docs/04_customer_retention.md) returned within 90 days. An [older, high-spend segment](docs/05_rfm.md) generated 47.57% of historical sales on one purchase date per buyer. | Randomize a reminder and measure incremental margin per assigned buyer. |
+| Investigate delivery routes | [5.08% of measured orders](docs/06_delivery.md) accounted for 57.64% of late deliveries. | Start with interstate deliveries promised in 22–28 days, which missed 2,460 promises. |
+| Review seller service | [16 high-revenue sellers](docs/09_sellers.md) crossed the low-rating threshold in both response windows. | Sample complaints and separate logistics issues from product issues before intervening. |
+
+### Interactive dashboard
+
+Download [index.html](dashboard/index.html) and open it in a browser. GitHub displays the source in its file view. The three pages work offline with embedded aggregates. Change the sales period, switch between buyer and revenue shares, or compare ratings before and after restricting the sample to responses at or after receipt. Panels marked as fixed retain their own denominators.
 
 ## Data preparation
 
@@ -77,7 +86,7 @@ python3 -m pip install -r requirements.txt
 MYSQL_LOGIN_PATH=chatgpt python3 scripts/run_all.py
 ```
 
-The runner executes each analysis before its charts. Q1–Q4 check sales, order and cohort totals. Q5–Q10 use Q1 as a baseline and reuse Q7 reviews and Q8 ranks in Q9. SQL returns intermediate records for Q5–Q10. Python keeps these records in memory and exports aggregate data. Seller results use sales rank in place of IDs.
+The runner executes each analysis before its charts, then [refreshes the dashboard](scripts/build_dashboard.py) from the CSVs. Q1–Q4 check sales, order and cohort totals. Q5–Q10 use Q1 as a baseline and reuse Q7 reviews and Q8 ranks in Q9. SQL returns intermediate records for Q5–Q10. Python keeps these records in memory and exports aggregate data. Seller results use sales rank in place of IDs.
 
 To redraw figures from the published CSVs without MySQL, run either chart script from the repository root.
 

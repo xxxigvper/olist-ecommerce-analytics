@@ -2,7 +2,7 @@
 WITH baskets AS (
     SELECT order_id, SUM(price) AS revenue,
            IF(COUNT(DISTINCT COALESCE(p.product_category_name_english,'unknown'))=1,
-              MAX(p.product_category_name_english),NULL) AS category
+              NULLIF(MAX(p.product_category_name_english),'unknown'),NULL) AS category
     FROM fact_order_items f LEFT JOIN dim_product p USING (product_id)
     WHERE f.order_status='delivered' GROUP BY order_id
 ), payments AS (

@@ -11,6 +11,7 @@ def main():
             print(f'Running {group}/{step}', flush=True)
             subprocess.run([sys.executable, str(scripts / group / step)],
                            cwd=scripts.parent, check=True)
+    subprocess.run([sys.executable, str(scripts / 'build_dashboard.py')], check=True)
 
 
 if __name__ == '__main__':

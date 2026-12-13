@@ -21,7 +21,7 @@ Measure incremental 90-day contribution per assigned buyer after discount and co
 Recency, frequency and monetary value (RFM) describe how recently, how often and how much a customer bought. The aim is to distinguish high past spend from evidence of repeat purchasing.
 
 - **Why 90 days?** This aligns campaign planning with the follow-up window in [Q4](04_customer_retention.md). Q4 looks forward from acquisition. Here we look backward from the snapshot. The threshold is a business assumption. Compare 60, 90 and 120 days against future purchases before using it as a churn rule.
-- **Why two frequency groups?** 91,343 of 93,358 buyers (97.84%) purchased on one date. Splitting buyers into five equal-sized groups would separate people with identical frequency. A second date gives an observable behavioral distinction.
+- **Why two frequency groups?** 91,343 of 93,358 buyers (97.84%) purchased on one date. Splitting buyers into five equal-sized groups would separate people with identical frequency. A second date gives an observable behavioral distinction. In fact, 786 buyers placed several orders on their only purchase date, including 27 in the recent high-spend group.
 - **Why P75?** The 75th percentile separates roughly the highest-spending quarter for a limited outreach budget. Buyers tied at the threshold stay together. A spending cutoff alone cannot predict campaign lift or margin.
 
 ### What each segment means
@@ -30,7 +30,7 @@ Recency, frequency and monetary value (RFM) describe how recently, how often and
 |---|---|---|---|
 | Recent | Multiple | High | Active high spenders. Study what brings them back. |
 | Recent | Multiple | Standard | Active repeat buyers. Test complementary products. |
-| Recent | One | High | Large first observed basket. Test a second-purchase reminder. |
+| Recent | One | High | High spending on one purchase date. Test a reminder to return. |
 | Recent | One | Standard | Early relationship. Test low-cost onboarding. |
 | Older | Multiple | High | Previously active high spenders. Check replenishment timing. |
 | Older | Multiple | Standard | Past repeat buyers. Test a low-cost reactivation message. |

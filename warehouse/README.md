@@ -71,3 +71,7 @@ All three facts retain every source row and include order status. No unmatched h
 The old matched-header filter included six canceled orders and missed 23 delivered orders. Restoring R$3,098.61 in delivered sales and excluding R$646.18 in cancellations raised product revenue by R$2,452.43, from R$13,219,045.68 to R$13,221,498.11. Applying only the old filter after reloading would also count pending and canceled sales.
 
 Seller location was missing on 99,508 previously matched lines. The seller correction restores geographic coverage. The Q1–Q4 queries do not join seller geography. Q2 now combines blank and missing translations into a single unknown group. Q3 uses customer state. The Q4 denominator rose by ten buyers while the 90-day return count stayed at 905.
+
+## Category normalization
+
+Fresh builds normalize category labels in the dimension step. For a warehouse built before that change, run the [one-time update](migrations/normalize_categories.sql) with write access and then [verify the data](05_checks.sql). Both final mismatch counts should equal zero. The update preserves physical measurements and staging. The original marts already grouped blank labels as unknown. See the [data dictionary](../docs/data_dictionary.md#missing-category-policy) for scope.
