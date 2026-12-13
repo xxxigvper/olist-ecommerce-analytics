@@ -1,1 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="408" viewBox="0 0 960 408"><title>Highest monthly product revenue</title><rect width="960" height="408" fill="#f5f8fa"/><g font-family="Arial,sans-serif" fill="#153450"><text x="32" y="44" font-size="26" font-weight="700" text-anchor="start">Highest monthly product revenue</text><text x="32" y="77" font-size="17" font-weight="400" text-anchor="start">Top five observed months  /  BRL excluding freight</text><text x="32" y="128" font-size="17" font-weight="400" text-anchor="start">2017-11</text><rect x="240" y="109" width="476.00" height="24" rx="3" fill="#007868"/><text x="928" y="128" font-size="18" font-weight="700" text-anchor="end">R$987,648.07</text><text x="32" y="180" font-size="17" font-weight="400" text-anchor="start">2018-05</text><rect x="240" y="161" width="471.13" height="24" rx="3" fill="#386791"/><text x="928" y="180" font-size="18" font-weight="700" text-anchor="end">R$977,544.69</text><text x="32" y="232" font-size="17" font-weight="400" text-anchor="start">2018-04</text><rect x="240" y="213" width="469.20" height="24" rx="3" fill="#386791"/><text x="928" y="232" font-size="18" font-weight="700" text-anchor="end">R$973,534.09</text><text x="32" y="284" font-size="17" font-weight="400" text-anchor="start">2018-03</text><rect x="240" y="265" width="459.47" height="24" rx="3" fill="#386791"/><text x="928" y="284" font-size="18" font-weight="700" text-anchor="end">R$953,356.25</text><text x="32" y="336" font-size="17" font-weight="400" text-anchor="start">2018-01</text><rect x="240" y="317" width="445.64" height="24" rx="3" fill="#386791"/><text x="928" y="336" font-size="18" font-weight="700" text-anchor="end">R$924,645.00</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+<title>Monthly product revenue and GMV</title><desc>January 2017 – July 2018    /    R$ millions    /    The gap between the lines represents freight.</desc>
+<rect width="100%" height="100%" rx="14" fill="#f5f8fa"/>
+<g font-family="Arial, sans-serif">
+<text x="34.0" y="44.0" fill="#152f48" text-anchor="start" font-size="26" font-weight="700">Monthly product revenue and GMV</text>
+<text x="34.0" y="76.0" fill="#526779" text-anchor="start" font-size="17" font-weight="400">January 2017 – July 2018    /    R$ millions    /    The gap between the lines represents freight.</text>
+<polyline points="85.0,382.0 877.0,382.0" fill="none" stroke="#d1dce4" stroke-width="1"/>
+<text x="68.0" y="387.0" fill="#152f48" text-anchor="end" font-size="16" font-weight="400">0.0</text>
+<polyline points="85.0,319.5 877.0,319.5" fill="none" stroke="#d1dce4" stroke-width="1"/>
+<text x="68.0" y="324.5" fill="#152f48" text-anchor="end" font-size="16" font-weight="400">0.3</text>
+<polyline points="85.0,257.0 877.0,257.0" fill="none" stroke="#d1dce4" stroke-width="1"/>
+<text x="68.0" y="262.0" fill="#152f48" text-anchor="end" font-size="16" font-weight="400">0.6</text>
+<polyline points="85.0,194.5 877.0,194.5" fill="none" stroke="#d1dce4" stroke-width="1"/>
+<text x="68.0" y="199.5" fill="#152f48" text-anchor="end" font-size="16" font-weight="400">0.9</text>
+<polyline points="85.0,132.0 877.0,132.0" fill="none" stroke="#d1dce4" stroke-width="1"/>
+<text x="68.0" y="137.0" fill="#152f48" text-anchor="end" font-size="16" font-weight="400">1.2</text>
+<text x="85.0" y="410.0" fill="#152f48" text-anchor="middle" font-size="16" font-weight="400">Jan 17</text>
+<text x="217.0" y="410.0" fill="#152f48" text-anchor="middle" font-size="16" font-weight="400">Apr 17</text>
+<text x="349.0" y="410.0" fill="#152f48" text-anchor="middle" font-size="16" font-weight="400">Jul 17</text>
+<text x="481.0" y="410.0" fill="#152f48" text-anchor="middle" font-size="16" font-weight="400">Oct 17</text>
+<text x="613.0" y="410.0" fill="#152f48" text-anchor="middle" font-size="16" font-weight="400">Jan 18</text>
+<text x="745.0" y="410.0" fill="#152f48" text-anchor="middle" font-size="16" font-weight="400">Apr 18</text>
+<text x="877.0" y="410.0" fill="#152f48" text-anchor="middle" font-size="16" font-weight="400">Jul 18</text>
+<polyline points="85.0,355.5 129.0,325.9 173.0,295.7 217.0,300.6 261.0,263.9 305.0,279.9 349.0,264.0 393.0,247.5 437.0,236.0 481.0,225.5 525.0,141.7 569.0,206.4 613.0,157.4 657.0,180.7 701.0,148.5 745.0,146.0 789.0,146.8 833.0,171.3 877.0,168.0" fill="none" stroke="#3264a3" stroke-width="3"/>
+<circle cx="85.0" cy="355.5" r="4" fill="#3264a3"><title>2017-01-01  R$127367.44</title></circle>
+<circle cx="129.0" cy="325.9" r="4" fill="#3264a3"><title>2017-02-01  R$269399.65</title></circle>
+<circle cx="173.0" cy="295.7" r="4" fill="#3264a3"><title>2017-03-01  R$414330.95</title></circle>
+<circle cx="217.0" cy="300.6" r="4" fill="#3264a3"><title>2017-04-01  R$390812.40</title></circle>
+<circle cx="261.0" cy="263.9" r="4" fill="#3264a3"><title>2017-05-01  R$566657.40</title></circle>
+<circle cx="305.0" cy="279.9" r="4" fill="#3264a3"><title>2017-06-01  R$490050.37</title></circle>
+<circle cx="349.0" cy="264.0" r="4" fill="#3264a3"><title>2017-07-01  R$566299.08</title></circle>
+<circle cx="393.0" cy="247.5" r="4" fill="#3264a3"><title>2017-08-01  R$645832.36</title></circle>
+<circle cx="437.0" cy="236.0" r="4" fill="#3264a3"><title>2017-09-01  R$700883.51</title></circle>
+<circle cx="481.0" cy="225.5" r="4" fill="#3264a3"><title>2017-10-01  R$751117.01</title></circle>
+<circle cx="525.0" cy="141.7" r="4" fill="#3264a3"><title>2017-11-01  R$1153229.37</title></circle>
+<circle cx="569.0" cy="206.4" r="4" fill="#3264a3"><title>2017-12-01  R$843078.29</title></circle>
+<circle cx="613.0" cy="157.4" r="4" fill="#3264a3"><title>2018-01-01  R$1077887.46</title></circle>
+<circle cx="657.0" cy="180.7" r="4" fill="#3264a3"><title>2018-02-01  R$966212.50</title></circle>
+<circle cx="701.0" cy="148.5" r="4" fill="#3264a3"><title>2018-03-01  R$1120598.24</title></circle>
+<circle cx="745.0" cy="146.0" r="4" fill="#3264a3"><title>2018-04-01  R$1132878.93</title></circle>
+<circle cx="789.0" cy="146.8" r="4" fill="#3264a3"><title>2018-05-01  R$1128774.52</title></circle>
+<circle cx="833.0" cy="171.3" r="4" fill="#3264a3"><title>2018-06-01  R$1011448.96</title></circle>
+<circle cx="877.0" cy="168.0" r="4" fill="#3264a3"><title>2018-07-01  R$1027286.52</title></circle>
+<text x="889.0" y="162.0" fill="#3264a3" text-anchor="start" font-size="16" font-weight="700">GMV</text>
+<polyline points="85.0,358.7 129.0,333.5 173.0,307.2 217.0,311.0 261.0,280.1 305.0,294.1 349.0,281.7 393.0,266.4 437.0,255.5 481.0,246.9 525.0,176.2 569.0,230.7 613.0,189.4 657.0,209.8 701.0,183.4 745.0,179.2 789.0,178.3 833.0,203.8 877.0,201.3" fill="none" stroke="#007562" stroke-width="3"/>
+<circle cx="85.0" cy="358.7" r="4" fill="#007562"><title>2017-01-01  R$111712.47</title></circle>
+<circle cx="129.0" cy="333.5" r="4" fill="#007562"><title>2017-02-01  R$232638.86</title></circle>
+<circle cx="173.0" cy="307.2" r="4" fill="#007562"><title>2017-03-01  R$359198.85</title></circle>
+<circle cx="217.0" cy="311.0" r="4" fill="#007562"><title>2017-04-01  R$340669.68</title></circle>
+<circle cx="261.0" cy="280.1" r="4" fill="#007562"><title>2017-05-01  R$489159.25</title></circle>
+<circle cx="305.0" cy="294.1" r="4" fill="#007562"><title>2017-06-01  R$421923.37</title></circle>
+<circle cx="349.0" cy="281.7" r="4" fill="#007562"><title>2017-07-01  R$481604.52</title></circle>
+<circle cx="393.0" cy="266.4" r="4" fill="#007562"><title>2017-08-01  R$554699.70</title></circle>
+<circle cx="437.0" cy="255.5" r="4" fill="#007562"><title>2017-09-01  R$607220.67</title></circle>
+<circle cx="481.0" cy="246.9" r="4" fill="#007562"><title>2017-10-01  R$648247.65</title></circle>
+<circle cx="525.0" cy="176.2" r="4" fill="#007562"><title>2017-11-01  R$987648.07</title></circle>
+<circle cx="569.0" cy="230.7" r="4" fill="#007562"><title>2017-12-01  R$726033.19</title></circle>
+<circle cx="613.0" cy="189.4" r="4" fill="#007562"><title>2018-01-01  R$924645.00</title></circle>
+<circle cx="657.0" cy="209.8" r="4" fill="#007562"><title>2018-02-01  R$826467.12</title></circle>
+<circle cx="701.0" cy="183.4" r="4" fill="#007562"><title>2018-03-01  R$953356.25</title></circle>
+<circle cx="745.0" cy="179.2" r="4" fill="#007562"><title>2018-04-01  R$973534.09</title></circle>
+<circle cx="789.0" cy="178.3" r="4" fill="#007562"><title>2018-05-01  R$977544.69</title></circle>
+<circle cx="833.0" cy="203.8" r="4" fill="#007562"><title>2018-06-01  R$855591.97</title></circle>
+<circle cx="877.0" cy="201.3" r="4" fill="#007562"><title>2018-07-01  R$867486.47</title></circle>
+<text x="889.0" y="211.3" fill="#007562" text-anchor="start" font-size="16" font-weight="700">Sales</text>
+<text x="525.0" y="120.0" fill="#152f48" text-anchor="middle" font-size="16" font-weight="700">Nov 2017</text>
+</g></svg>

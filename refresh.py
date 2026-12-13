@@ -20,8 +20,13 @@ def total(rows,key):
 assert total(months,'total_revenue')==total(cats,'total_revenue')
 for y in ('17','18'):
     half=[r for r in months if r['month_start'][2:4]==y and int(r['month_start'][5:7])<=6]
+    assert total(half,'total_revenue') == total(cats,'revenue_h1_'+y)
     assert total(half,'total_revenue')==total(states,'revenue_'+y)
     assert total(half,'total_orders')==total(states,'orders_'+y)
+assert total(months,'total_gmv') == total(cats,'total_gmv')
+assert total(cats,'growth_brl') == total(states,'growth_brl')
+assert all(len(set(row[key] for row in rows)) == len(rows)
+           for rows,key in [(months,'month_start'),(cats,'category'),(states,'state_code')])
 running=0
 for r,k in zip(repeat,['days_01_30','days_31_60','days_61_90']):
     running+=total(cohorts,k)
@@ -48,10 +53,11 @@ def bars(name,title,subtitle,items):
     doc=''.join(svg)
     ET.fromstring(doc)
     P('images/'+name+'.svg').write_text(doc)
-def money(v):
-    return 'R$'+format(v,',.2f')
-bars('sales','Highest monthly product revenue','Top five observed months  /  BRL excluding freight',[(r['month_start'][:7],float(r['total_revenue']),money(float(r['total_revenue']))) for r in sorted(months,key=lambda r:-float(r['total_revenue']))[:5]])
-bars('categories','Leading categories by revenue','Share of product revenue across all categories',[(r['category'].replace('_',' ').title(),float(r['total_revenue']),r['revenue_contribution_pct']+'%') for r in cats[:5]])
+from charts import trend, pareto, matrix, geography
+trend(months)
+pareto(cats)
+matrix(cats)
+geography(states)
 bars('states','Contribution to national revenue growth','Top five customer states  /  January–June 2018 vs. January–June 2017',[(l,float(r['growth_brl']),r['growth_share_pct']+'%') for l,r in zip(['São Paulo','Minas Gerais','Rio de Janeiro','Paraná','Rio Grande do Sul'],states)] if [r['state_code'] for r in states[:5]]==['SP','MG','RJ','PR','RS'] else [(r['state_code'],float(r['growth_brl']),r['growth_share_pct']+'%') for r in states[:5]])
 n=[int(r['repeat_buyers']) for r in repeat]
 bars('repeat','When did buyers return for the first time?',f'Each buyer appears once  /  Share of {n[-1]:,} buyers returning by day 90',[(label,v,f'{v:,} buyers   ·   {v/n[-1]:.1%}') for label,v in zip(['Days 1–30','Days 31–60','Days 61–90'],[n[0],n[1]-n[0],n[2]-n[1]])])

@@ -1,1 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="408" viewBox="0 0 960 408"><title>Leading categories by revenue</title><rect width="960" height="408" fill="#f5f8fa"/><g font-family="Arial,sans-serif" fill="#153450"><text x="32" y="44" font-size="26" font-weight="700" text-anchor="start">Leading categories by revenue</text><text x="32" y="77" font-size="17" font-weight="400" text-anchor="start">Share of product revenue across all categories</text><text x="32" y="128" font-size="17" font-weight="400" text-anchor="start">Health Beauty</text><rect x="240" y="109" width="476.00" height="24" rx="3" fill="#007868"/><text x="928" y="128" font-size="18" font-weight="700" text-anchor="end">9.33%</text><text x="32" y="180" font-size="17" font-weight="400" text-anchor="start">Watches Gifts</text><rect x="240" y="161" width="450.02" height="24" rx="3" fill="#386791"/><text x="928" y="180" font-size="18" font-weight="700" text-anchor="end">8.82%</text><text x="32" y="232" font-size="17" font-weight="400" text-anchor="start">Bed Bath Table</text><rect x="240" y="213" width="394.98" height="24" rx="3" fill="#386791"/><text x="928" y="232" font-size="18" font-weight="700" text-anchor="end">7.74%</text><text x="32" y="284" font-size="17" font-weight="400" text-anchor="start">Sports Leisure</text><rect x="240" y="265" width="368.47" height="24" rx="3" fill="#386791"/><text x="928" y="284" font-size="18" font-weight="700" text-anchor="end">7.22%</text><text x="32" y="336" font-size="17" font-weight="400" text-anchor="start">Computers Accessories</text><rect x="240" y="317" width="342.99" height="24" rx="3" fill="#386791"/><text x="928" y="336" font-size="18" font-weight="700" text-anchor="end">6.72%</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+<title>How many categories account for 80% of sales?</title><desc>Cumulative share of product revenue    /    September 2016 – August 2018</desc>
+<rect width="100%" height="100%" rx="14" fill="#f5f8fa"/>
+<g font-family="Arial, sans-serif">
+<text x="34.0" y="44.0" fill="#152f48" text-anchor="start" font-size="26" font-weight="700">How many categories account for 80% of sales?</text>
+<text x="34.0" y="76.0" fill="#526779" text-anchor="start" font-size="17" font-weight="400">Cumulative share of product revenue    /    September 2016 – August 2018</text>
+<polyline points="82.0,380.0 902.0,380.0" fill="none" stroke="#d1dce4" stroke-width="1"/>
+<text x="70.0" y="385.0" fill="#152f48" text-anchor="end" font-size="16" font-weight="400">0%</text>
+<polyline points="82.0,329.0 902.0,329.0" fill="none" stroke="#d1dce4" stroke-width="1"/>
+<text x="70.0" y="334.0" fill="#152f48" text-anchor="end" font-size="16" font-weight="400">20%</text>
+<polyline points="82.0,278.0 902.0,278.0" fill="none" stroke="#d1dce4" stroke-width="1"/>
+<text x="70.0" y="283.0" fill="#152f48" text-anchor="end" font-size="16" font-weight="400">40%</text>
+<polyline points="82.0,227.0 902.0,227.0" fill="none" stroke="#d1dce4" stroke-width="1"/>
+<text x="70.0" y="232.0" fill="#152f48" text-anchor="end" font-size="16" font-weight="400">60%</text>
+<polyline points="82.0,176.0 902.0,176.0" fill="none" stroke="#b54426" stroke-width="1"/>
+<text x="70.0" y="181.0" fill="#152f48" text-anchor="end" font-size="16" font-weight="400">80%</text>
+<polyline points="82.0,125.0 902.0,125.0" fill="none" stroke="#d1dce4" stroke-width="1"/>
+<text x="70.0" y="130.0" fill="#152f48" text-anchor="end" font-size="16" font-weight="400">100%</text>
+<polyline points="82.0,380.0 93.2,356.2 104.5,333.7 115.7,314.0 126.9,295.6 138.2,278.4 149.4,264.7 160.6,252.8 171.9,241.1 183.1,229.9 194.3,220.8 205.6,211.7 216.8,204.1 228.0,196.5 239.3,190.5 250.5,185.4 261.7,181.0 273.0,176.8 284.2,172.7" fill="none" stroke="#007562" stroke-width="4"/>
+<polyline points="284.2,172.7 295.4,169.2 306.7,165.7 317.9,162.3 329.1,159.3 340.4,156.5 351.6,153.6 362.8,150.9 374.1,148.2 385.3,146.1 396.5,144.5 407.8,143.0 419.0,141.7 430.2,140.4 441.5,139.2 452.7,138.2 463.9,137.1 475.2,136.2 486.4,135.3 497.6,134.4 508.8,133.5 520.1,132.8 531.3,132.0 542.5,131.3 553.8,130.7 565.0,130.2 576.2,129.7 587.5,129.2 598.7,128.8 609.9,128.4 621.2,128.0 632.4,127.6 643.6,127.2 654.9,126.9 666.1,126.6 677.3,126.5 688.6,126.3 699.8,126.1 711.0,125.9 722.3,125.8 733.5,125.7 744.7,125.6 756.0,125.5 767.2,125.4 778.4,125.3 789.7,125.3 800.9,125.2 812.1,125.2 823.4,125.1 834.6,125.1 845.8,125.1 857.1,125.1 868.3,125.0 879.5,125.0 890.8,125.0 902.0,125.0" fill="none" stroke="#3264a3" stroke-width="3"/>
+<circle cx="138.2" cy="278.4" r="6" fill="#007562"><title></title></circle>
+<text x="153.2" y="303.4" fill="#007562" text-anchor="start" font-size="17" font-weight="700">39.83%</text>
+<circle cx="194.3" cy="220.8" r="6" fill="#007562"><title></title></circle>
+<text x="209.3" y="245.8" fill="#007562" text-anchor="start" font-size="17" font-weight="700">62.43%</text>
+<circle cx="284.2" cy="172.7" r="6" fill="#007562"><title></title></circle>
+<text x="299.2" y="197.7" fill="#007562" text-anchor="start" font-size="17" font-weight="700">81.28%</text>
+<text x="82.0" y="404.0" fill="#152f48" text-anchor="middle" font-size="15" font-weight="400">0</text>
+<text x="138.2" y="404.0" fill="#152f48" text-anchor="middle" font-size="15" font-weight="400">5</text>
+<text x="194.3" y="404.0" fill="#152f48" text-anchor="middle" font-size="15" font-weight="400">10</text>
+<text x="284.2" y="404.0" fill="#152f48" text-anchor="middle" font-size="15" font-weight="400">18</text>
+<text x="419.0" y="404.0" fill="#152f48" text-anchor="middle" font-size="15" font-weight="400">30</text>
+<text x="587.5" y="404.0" fill="#152f48" text-anchor="middle" font-size="15" font-weight="400">45</text>
+<text x="756.0" y="404.0" fill="#152f48" text-anchor="middle" font-size="15" font-weight="400">60</text>
+<text x="902.0" y="404.0" fill="#152f48" text-anchor="middle" font-size="15" font-weight="400">73</text>
+<text x="490.0" y="429.0" fill="#526779" text-anchor="middle" font-size="15" font-weight="400">Categories ranked by revenue</text>
+</g></svg>
