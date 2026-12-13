@@ -22,7 +22,7 @@ The payment and review pairs are unique in this snapshot. There are no declared 
 
 ## Build order
 
-The scripts describe the current warehouse. They create new tables without dropping existing objects. Use an empty MySQL 8 instance for a rebuild. The analysis refresh does not run these scripts.
+Start with the [Python preparation guide](../notebook/README.md) to produce the cleaned CSVs. The scripts describe the current warehouse. They create new tables without dropping existing objects. Use an empty MySQL 8 instance for a rebuild. The analysis refresh does not run these scripts.
 
 1. Run [01_staging.sql](01_staging.sql). Import the seven cleaned UTF-8 CSVs with headers into their matching tables. Use column names, preserve quoted multiline review fields, and map missing timestamps to NULL. The source names product_name_lenght and product_description_lenght retain their spelling.
 2. Check the import log and compare source keys with staged rows before building downstream tables. The orders CSV ends at purchase_date. Derive purchase_quarter, purchase_day, purchase_weekday and purchase_hour from order_purchase_timestamp if needed. The current snapshot leaves purchase_hour empty.
@@ -64,7 +64,9 @@ The source files and the live staging tables differ. The causes have not been es
 | Products | 32,951 | 32,340 | 611 |
 | Sellers | 3,095 | 309 | 2,786 |
 
-- Matching source and fact row counts confirms the header joins retained all rows. Missing headers affect 2,470 items, 3,147 payments and 2,880 reviews. Q1–Q3 use 110,180 matched item lines.
+An ID comparison against the cleaned exports found that the staged orders exactly matched the 96,461 complete CSV rows. The staged sellers matched the first 309 records in file order. All 32,327 complete products and 13 incomplete products were staged. These patterns locate the gaps between export and staging. Import logs are needed to determine why they occurred.
+
+- Matching staging and fact row counts confirms the header joins retained all rows. Missing headers affect 2,470 items, 3,147 payments and 2,880 reviews. Q1–Q3 use 110,180 matched item lines.
 - Among matched items, 1,537 lack a product match and enter the unknown category. A product-level reload could change category rankings.
 - **99,508 matched lines worth R$11,859,297.61 lack seller attributes.** Seller IDs remain on the fact. Defer seller geography comparisons until the dimension is reconciled. Q3 uses customer geography.
 - All non-null customer and purchase date keys in the three facts matched their dimensions. The eight joins are tested in the validation script.

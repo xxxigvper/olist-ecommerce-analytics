@@ -2,6 +2,12 @@
 
 **Product revenue grew 181.86% year over year in the first half of 2018. Did buyers also return more often?** Among buyers first observed in January–April, 90-day repeat purchase rates were similar in 2017 (1.17%) and 2018 (1.22%). The number of buyers in those cohorts grew from 7,090 to 26,487.
 
+## Data preparation
+
+[Executed Python notebook](notebook/data_cleansing.ipynb) · [Setup and before/after counts](notebook/README.md) · [MySQL build scripts](warehouse/)
+
+The notebook converts nine raw CSVs into eight local exports. It parses timestamps, derives delivery measures and translates product categories. All six source relationship checks passed. A separate comparison with MySQL found missing records in staging, so the historical analyses use the coverage described in the [warehouse audit](warehouse/README.md#data-quality-findings).
+
 ## Analysis guide
 
 | Question | Decision | Files |
