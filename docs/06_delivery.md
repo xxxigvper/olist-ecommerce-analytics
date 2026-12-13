@@ -4,6 +4,10 @@
 
 ![Delivery time percentiles by route](../images/06_delivery.png)
 
+## Reading the percentiles
+
+P50 is the median. P75, P90 and P95 are the delivery times by which roughly 75%, 90% and 95% of measured orders arrived. At P95, about one in twenty took longer. The interquartile range (IQR) spans the middle half of observations and is less sensitive to extreme durations than the full range. One shared fence allows comparisons across routes, although it can flag more orders on routes that are typically slower.
+
 ## Delivery speed and missed promises
 
 | Route | Orders | P50 days | P75 | P90 | P95 | Late |
@@ -25,4 +29,4 @@ Keep these orders in the analysis. A long delivery can still meet its promise, a
 
 One row per delivered order. Eight orders lack an actual delivery date and are excluded. Multi-seller orders form their own group before state comparison. The promise table covers only single-seller orders. Lead time measures elapsed seconds divided by 86,400. A miss means receipt on a later calendar date than promised. Quantiles use linear interpolation.
 
-[SQL](../sql/06_delivery.sql) · [Route distribution](../data/06_delivery.csv) · [Promise bands](../data/06_promises.csv) · [Python](../operations.py) · [Portfolio](../README.md)
+[SQL](../sql/06_delivery.sql) · [Route distribution](../data/06_delivery.csv) · [Promise bands](../data/06_promises.csv) · [Portfolio](../README.md) · [Analysis code](../scripts/q05_q10/analyze.py) · [Chart code](../scripts/q05_q10/charts.py)

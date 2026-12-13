@@ -20,8 +20,12 @@ The first 149 sellers represent R$7.02 million in sales, enough to justify close
 
 Historical revenue share measures exposure. Customers may switch to substitutes when an item goes out of stock. Before estimating lost sales, measure overlap in available products and compare substitution during stockouts. This dataset lacks inventory histories.
 
+## Why test the 80/20 benchmark?
+
+The Pareto curve asks two questions. Read upward from 20% of sellers to find their revenue share. Read across from 80% of revenue to find how many sellers account for it. The diagonal represents equal revenue per seller. A curve farther above it signals greater concentration. The 80% target is a planning convention, and the observed seller count comes from the data.
+
 ## Calculation
 
 Each delivered item contributes its price once to its seller, even on a multi-seller order. The 2,970 active sellers are a subset of 3,095 in the dimension. Rank by revenue descending with seller ID as a tie-breaker. Divide cumulative sales by R$13,221,498.11 and take the first rank reaching 80% before rounding. The extract keeps each percentage step rounded up to whole sellers, the top one and ten, and both sides of the crossing.
 
-[SQL](../sql/08_sellers.sql) · [Cumulative curve](../data/08_concentration.csv) · [Python](../operations.py) · [Portfolio](../README.md)
+[SQL](../sql/08_sellers.sql) · [Cumulative curve](../data/08_concentration.csv) · [Portfolio](../README.md) · [Analysis code](../scripts/q05_q10/analyze.py) · [Chart code](../scripts/q05_q10/charts.py)

@@ -4,6 +4,10 @@
 
 ![Four seller groups by revenue and evidence of elevated low scores](../images/09_matrix.png)
 
+## Why use a matrix?
+
+The two axes separate commercial exposure from evidence of a service problem. P75 reserves the high-sales group for roughly the upper quarter of eligible sellers. A Wilson lower bound accounts for sample size, so a handful of poor ratings carries less weight than a similar proportion supported by hundreds of reviews. The four cells cover every eligible seller exactly once. Sellers below the review minimum remain outside the matrix and need separate monitoring.
+
 ## How the shortlist changes
 
 Among 103 high-revenue sellers, 21 crossed the initial threshold. Their pooled low-score rate was 19.03% versus 10.88% for the other 82. Their late rates differed less, at 8.67% versus 6.82%.
@@ -27,4 +31,4 @@ For seller rank 5, 240 reviews were low and only 89 orders were late. Even if ev
 
 The minimum sample and quartile are screening choices. The benchmark includes each seller, repeated comparisons have no multiplicity correction and product mix varies. Use the shortlist for investigation, never as an automatic penalty.
 
-[Attribution SQL](../sql/09_attribution.sql) · [Reviews](../sql/07_reviews.sql) · [Ranks](../sql/08_sellers.sql) · [Matrix](../data/09_matrix.csv) · [Python](../operations.py) · [Portfolio](../README.md)
+[Attribution SQL](../sql/09_attribution.sql) · [Reviews](../sql/07_reviews.sql) · [Ranks](../sql/08_sellers.sql) · [Matrix](../data/09_matrix.csv) · [Portfolio](../README.md) · [Analysis code](../scripts/q05_q10/analyze.py) · [Chart code](../scripts/q05_q10/charts.py)

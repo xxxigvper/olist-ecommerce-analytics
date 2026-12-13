@@ -12,6 +12,10 @@
 
 Rates use the same 69,406 buyers throughout. The chart uses only the 905 returners. The other 68,501 buyers had no observed return within 90 days and may have returned later.
 
+## Why use a fixed observation window?
+
+A cohort groups buyers by the month of their first observed purchase. The day-90 rate divides buyers who purchased on a second date within 90 days by all buyers eligible for the full window. The same denominator at days 30, 60 and 90 makes the cumulative rates comparable. A fixed window avoids counting buyers with too little follow-up as non-returners. The 90-day limit is a planning horizon. Longer purchase cycles may be missed.
+
 ## Did repeat purchasing improve as the customer base expanded?
 
 | First observed purchase | Buyers | Returned by day 90 | Rate |
@@ -30,5 +34,7 @@ Randomize first-time buyers after their first order into a complementary-product
 - Match order items to customers by customer_id. Identify people by customer_unique_id and deduplicate purchase dates before ranking. Multiple orders on one day count as one purchase occasion.
 - Use the first observed date in the available history. Include dates through May 2, 2018 so each buyer has 90 days of follow-up through July 31, 2018. Exclude partial August.
 - Use delivered orders with matched headers. Earlier purchases outside the dataset and missing orders can affect who appears to be a first-time buyer.
+
+[Portfolio](../README.md) · [Analysis code](../scripts/q01_q04/analyze.py) · [Chart code](../scripts/q01_q04/charts.py)
 
 [Window query](../sql/04_repeat.sql) · [Window extract](../data/04_repeat.csv) · [Monthly cohort query](../sql/04_cohorts.sql) · [Monthly cohort extract](../data/04_cohorts.csv)

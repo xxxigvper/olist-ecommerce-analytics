@@ -55,27 +55,35 @@ The [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr
 
 The warehouse retains all order statuses. All ten analyses use delivered orders. Q4 has a fixed follow-up cutoff. Q5–Q10 document their additional eligibility rules. The 96,478 delivered orders contain 110,197 lines worth R$13,221,498.11 in product sales. Adding freight gives R$15,419,773.75 in GMV. Product sales differ from platform earnings. A single order may span categories.
 
+## Project structure
+
+Start with the [analysis guide](#analysis-guide) to explore the findings. Each report links to the SQL, output tables and Python files behind its figures.
+
+| Stage | Code | Output |
+|---|---|---|
+| Prepare | [Cleaning notebook](notebook/data_cleansing.ipynb) | Eight local CSVs in `clean_data/` |
+| Build and verify | [Warehouse SQL](warehouse/README.md) · [Staging check](warehouse/verify_staging.py) | MySQL tables described in the [model](model/olist.dbml) |
+| Q1–Q4 | [Analyze](scripts/q01_q04/analyze.py) · [Draw charts](scripts/q01_q04/charts.py) | Five CSVs and six SVGs |
+| Q5–Q10 | [Analyze](scripts/q05_q10/analyze.py) · [Draw charts](scripts/q05_q10/charts.py) | Eleven CSVs and six PNGs |
+
+Follow the question number from [SQL](sql/) to [aggregate data](data/), [figures](images/) and [reports](docs/). For example, Q5 connects [05_rfm.sql](sql/05_rfm.sql), [05_rfm.csv](data/05_rfm.csv), [05_rfm.png](images/05_rfm.png) and [05_rfm.md](docs/05_rfm.md).
+
 ## Reproduce
 
-1. To explore the snapshot, open any CSV under [data](data/) in Tableau. Percentage fields use percentage points, so 1.30 means 1.30%.
-2. Select the olist_ecommerce schema in MySQL 8 and use a local login path with read access to its tables. For a fresh build with your own cleaned CSVs, follow the [warehouse guide](warehouse/README.md). It excludes raw customer records and credentials.
-3. For Q1–Q4, run each SQL file in Workbench or run the following from the repository root with Python 3 and the MySQL command-line client. Set MYSQL_LOGIN_PATH to your own local login path.
-
-```sh
-MYSQL_LOGIN_PATH=chatgpt python3 refresh.py
-```
-
-The [refresh script](refresh.py) exports five aggregate CSVs and rebuilds six SVGs with [chart functions](charts.py). It compares category revenue with monthly revenue, state totals with first-half sales and orders, and cohort totals with each cumulative return count. The written findings describe the delivered-order snapshot and need review after a data refresh.
-
-
-### Reproduce Q5–Q10
-
-Use Python 3.11 in a dedicated environment. Run Q1–Q4 first for a fresh monthly baseline. SQL prepares the buyer, order and seller inputs. [Python](operations.py) computes quantiles, confidence intervals, RFM rules and checks against Q1. The Q9 screen reuses Q7 reviews and Q8 ranks. [Chart code](operations_charts.py) reads only aggregate CSVs.
+For a fresh database, follow the [notebook setup](notebook/README.md) and [warehouse guide](warehouse/README.md). For an existing local MySQL 8 warehouse, use Python 3.11, the MySQL command-line client and a read-only login path for `olist_ecommerce`. From the repository root, install the [shared Python dependencies](requirements.txt) and run the [full analysis](scripts/run_all.py). Replace `chatgpt` with your local login path.
 
 ```sh
 python3 -m pip install -r requirements.txt
-MYSQL_LOGIN_PATH=chatgpt python3 operations.py
-python3 operations_charts.py
+MYSQL_LOGIN_PATH=chatgpt python3 scripts/run_all.py
 ```
 
-These six SQL files return intermediate data. The Python run produces 11 CSVs and the chart script produces six PNGs. Order rows and seller IDs stay local. Only summary data and seller-level aggregates keyed by rank are published. Review the written conclusions and chart annotations after changing the input snapshot.
+The runner executes each analysis before its charts. Q1–Q4 check sales, order and cohort totals. Q5–Q10 use Q1 as a baseline and reuse Q7 reviews and Q8 ranks in Q9. SQL returns intermediate records for Q5–Q10. Python keeps these records in memory and exports aggregate data. Seller results use sales rank in place of IDs.
+
+To redraw figures from the published CSVs without MySQL, run either chart script from the repository root.
+
+```sh
+python3 scripts/q01_q04/charts.py
+python3 scripts/q05_q10/charts.py
+```
+
+Percentages in the CSVs use percentage points, so 1.30 means 1.30%. Review the written findings and chart annotations after changing the source snapshot.

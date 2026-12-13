@@ -24,8 +24,12 @@ The direction holds within these categories. Shoppers may still choose installme
 
 Test a clearer installment cost breakdown in categories such as musical instruments, with telephony as a separate comparison segment. Randomize eligible checkout sessions within category and pre-offer basket band. Measure contribution after financing fees per eligible session, conversion and cancellations. These require checkout exposure and fee data beyond the delivered-order sample.
 
+## Why compare medians within categories?
+
+The median (P50) describes the middle basket, while the mean includes the full impact of a few large purchases. The P25–P75 range shows how much typical baskets overlap. Comparing one payment with installments within each category reduces differences in product mix. Requiring 100 orders per group limits small-sample variation but leaves some categories outside the comparison.
+
 ## Scope and checks
 
 Aggregate item value and payment records separately before joining by order. The primary comparison includes 71,841 orders with one credit-card payment record and a positive installment count. One record can cover multiple installments. The remaining 24,637 orders consist of 22,173 without a credit card, 2,461 with multiple payment records including a card, two invalid schedules and one missing payment. Together these groups cover all 96,478 delivered orders exactly once.
 
-[SQL](../sql/10_installments.sql) · [Payment bands and exclusions](../data/10_installments.csv) · [Two-group comparison](../data/10_comparison.csv) · [Category check](../data/10_category_check.csv) · [Python](../operations.py) · [Portfolio](../README.md)
+[SQL](../sql/10_installments.sql) · [Payment bands and exclusions](../data/10_installments.csv) · [Two-group comparison](../data/10_comparison.csv) · [Category check](../data/10_category_check.csv) · [Portfolio](../README.md) · [Analysis code](../scripts/q05_q10/analyze.py) · [Chart code](../scripts/q05_q10/charts.py)

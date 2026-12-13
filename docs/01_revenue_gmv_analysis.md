@@ -1,6 +1,6 @@
 # Q1 · What drove monthly sales and GMV?
 
-[Portfolio](../README.md) · [MySQL query](../sql/01_monthly.sql) · [Monthly data](../data/01_monthly.csv)
+[Portfolio](../README.md) · [Analysis code](../scripts/q01_q04/analyze.py) · [Chart code](../scripts/q01_q04/charts.py) · [MySQL query](../sql/01_monthly.sql) · [Monthly data](../data/01_monthly.csv)
 
 **Higher order volume accounted for the entire sales increase.** Product revenue rose R$3.55 million between the first halves of 2017 and 2018. Lower average order value offset R$145,505 of the gain. For capacity planning, the order count and the timing of demand matter as much as the sales total.
 
@@ -26,6 +26,10 @@ Sales fell 26.50% in December. One November spike is insufficient to establish r
 Holding 2017 AOV fixed, the 26,340 additional orders contributed **R$3,699,948.42**. Applying the change in AOV to all 2018 orders reduced that amount by **R$145,505.31**. The two terms sum to R$3,554,443.11. This calculation uses unrounded half-year revenue divided by half-year orders and assigns the interaction to AOV.
 
 Freight per order increased as product spend per order fell. Test complementary products that can ship together. Measure product revenue per visitor and freight per order, with conversion and contribution margin as guardrails. The order tables alone cannot measure abandoned baskets.
+
+## How to read the growth figures
+
+Average order value (AOV) divides product sales by distinct delivered orders. Month-over-month growth compares a month to the preceding calendar month using (current ÷ previous − 1) × 100. The first-half comparison uses the same six months in each year to reduce seasonal differences. Separating order count from AOV shows how much extra fulfillment capacity growth might require. It cannot identify what caused demand to change.
 
 ## Scope and checks
 

@@ -1,6 +1,6 @@
 # Q3 · Which states contributed most to growth?
 
-[Portfolio](../README.md) · [MySQL query](../sql/03_state.sql) · [State data](../data/03_state.csv)
+[Portfolio](../README.md) · [Analysis code](../scripts/q01_q04/analyze.py) · [Chart code](../scripts/q01_q04/charts.py) · [MySQL query](../sql/03_state.sql) · [State data](../data/03_state.csv)
 
 **São Paulo generated 42.22% of the national increase.** Minas Gerais and Rio de Janeiro each gained about 2,960 active buyers. Minas Gerais added more revenue because its buyers spent more per order while Rio buyers spent less.
 
@@ -34,6 +34,10 @@ In São Paulo, spend per buyer fell 4.35% despite the much larger buyer base. In
 
 - In São Paulo, test complementary recommendations and track incremental spend per eligible buyer, with purchase conversion as a guardrail.
 - Compare category mix and units per order in Minas Gerais and Rio. Reweight both states to a common category mix before attributing the difference to merchandising.
+
+## How to read state contributions
+
+Growth contribution divides each state's change in revenue by the national change. A decline gives a negative contribution, so the positive shares can sum to more than 100%. The decomposition separates a larger buyer base from more frequent purchases and larger baskets. Frequency here counts orders per active buyer within a state and half-year. It can include multiple orders on one date.
 
 ## Scope and checks
 

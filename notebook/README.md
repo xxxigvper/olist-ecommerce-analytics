@@ -7,11 +7,11 @@ The Python step reads nine CSV files and produces eight. It adds eleven fields t
 ## Run locally
 
 1. Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract its nine CSV files directly into `raw_data/` at the repository root. The first cell lists the expected filenames.
-2. Use Python 3.11 with the [tested dependencies](requirements.txt). From the repository root, run the commands below in a dedicated environment.
+2. Use Python 3.11 with the [tested dependencies](../requirements.txt). From the repository root, run the commands below in a dedicated environment.
 3. Select the matching kernel in Jupyter and run all cells in order. By default the notebook writes to `clean_data/`. Use the optional environment variables below to read a different directory or protect prior exports.
 
 ```sh
-python -m pip install -r notebook/requirements.txt jupyterlab
+python -m pip install -r requirements.txt jupyterlab
 python -m jupyterlab notebook/data_cleansing.ipynb
 ```
 

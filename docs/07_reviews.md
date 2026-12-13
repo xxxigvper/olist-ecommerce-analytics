@@ -21,8 +21,12 @@ Both 95% intervals for the late versus on-time gap exclude zero under an indepen
 
 Randomize proactive tracking updates among orders approaching a missed promise. Track low ratings, review response rate and support contacts per assigned order. Keep the survey schedule consistent across groups to avoid conflating service changes with feedback timing.
 
+## Why compare ranks and proportions?
+
+Spearman correlation ranks both variables and measures whether larger delays tend to accompany higher or lower scores. It suits an ordered star scale whose steps may feel unequal to buyers. The low-score rate answers a different operational question about the chance of a poor review. A Wilson interval expresses sampling uncertainty around that rate and stays within 0–100%. The response-window sensitivity check shows how the conclusion changes when the eligible reviews change.
+
 ## Measurement
 
 Start with 96,478 delivered orders. Select the latest review by creation date, then answer timestamp and review ID. This yields 95,832 reviewed orders, of which 95,824 have delivery timing. The response timestamp is a proxy for when the score was submitted. Low means one or two stars. Delay bands use calendar dates. The chart uses Wilson intervals for each proportion. The table uses Newcombe intervals from the two Wilson limits, with gaps calculated before rounding.
 
-[SQL](../sql/07_reviews.sql) · [Delay bands](../data/07_reviews.csv) · [Gaps and correlations](../data/07_gap.csv) · [Python](../operations.py) · [Portfolio](../README.md)
+[SQL](../sql/07_reviews.sql) · [Delay bands](../data/07_reviews.csv) · [Gaps and correlations](../data/07_gap.csv) · [Portfolio](../README.md) · [Analysis code](../scripts/q05_q10/analyze.py) · [Chart code](../scripts/q05_q10/charts.py)

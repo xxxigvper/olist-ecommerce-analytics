@@ -1,6 +1,6 @@
 # Q2 · Which categories generated sales and which drove growth?
 
-[Portfolio](../README.md) · [MySQL query](../sql/02_category.sql) · [Category data](../data/02_category.csv)
+[Portfolio](../README.md) · [Analysis code](../scripts/q01_q04/analyze.py) · [Chart code](../scripts/q01_q04/charts.py) · [MySQL query](../sql/02_category.sql) · [Category data](../data/02_category.csv)
 
 **Health & Beauty led sales over the full observation period. Watches & Gifts added the most revenue year over year.** For merchandising, the first ranking identifies where stock availability matters most. The second identifies categories worth testing for expansion.
 
@@ -35,6 +35,10 @@ The vertical line marks national growth of 181.61%. The horizontal line marks me
 - **Baby** grew 521.74% from R$33,377 and contributed 4.90% of the national increase. Test wider availability with a limited set of sellers before scaling.
 - **Electronics** grew 322.87% but remained below the median in sales. Measure incremental margin per additional listing before expanding the assortment.
 - **Cool Stuff** remained above the sales median despite slower growth of 45.22%. Check whether the gap reflects availability, traffic or conversion before changing prices.
+
+## How the category ranking works
+
+A Pareto analysis ranks categories by product sales and accumulates their shares until they cover 80% of sales. This gives a practical starting point for inventory reviews. A category's growth contribution uses its change in sales divided by the national change over the same period. A large category can rank highly on sales while adding little growth. Neither ranking captures profitability without costs.
 
 ## Scope and checks
 

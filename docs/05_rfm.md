@@ -16,6 +16,27 @@ The top spending quartile generated 62.53% of revenue. High spenders who bought 
 
 Measure incremental 90-day contribution per assigned buyer after discount and contact cost. Stratify by category and first purchase month to account for replenishment cycles and unequal time to return. The dataset lacks campaign assignment and margin data.
 
+## Why use these RFM rules?
+
+Recency, frequency and monetary value (RFM) describe how recently, how often and how much a customer bought. The aim is to distinguish high past spend from evidence of repeat purchasing.
+
+- **Why 90 days?** This aligns campaign planning with the follow-up window in [Q4](04_customer_retention.md). Q4 looks forward from acquisition. Here we look backward from the snapshot. The threshold is a business assumption. Compare 60, 90 and 120 days against future purchases before using it as a churn rule.
+- **Why two frequency groups?** 91,343 of 93,358 buyers (97.84%) purchased on one date. Splitting buyers into five equal-sized groups would separate people with identical frequency. A second date gives an observable behavioral distinction.
+- **Why P75?** The 75th percentile separates roughly the highest-spending quarter for a limited outreach budget. Buyers tied at the threshold stay together. A spending cutoff alone cannot predict campaign lift or margin.
+
+### What each segment means
+
+| Recency | Purchase dates | Spend | Interpretation and next step |
+|---|---|---|---|
+| Recent | Multiple | High | Active high spenders. Study what brings them back. |
+| Recent | Multiple | Standard | Active repeat buyers. Test complementary products. |
+| Recent | One | High | Large first observed basket. Test a second-purchase reminder. |
+| Recent | One | Standard | Early relationship. Test low-cost onboarding. |
+| Older | Multiple | High | Previously active high spenders. Check replenishment timing. |
+| Older | Multiple | Standard | Past repeat buyers. Test a low-cost reactivation message. |
+| Older | One | High | Large historical purchase. Test whether the category supports repeat demand. |
+| Older | One | Standard | Little observed activity. Limit paid outreach until lift is demonstrated. |
+
 ## How the eight segments work
 
 The RFM split is mutually exclusive and collectively exhaustive (MECE). Every one of the 93,358 unique buyers belongs to exactly one of eight combinations. Their sales sum to R$13,221,498.11.
@@ -26,4 +47,4 @@ The RFM split is mutually exclusive and collectively exhaustive (MECE). Every on
 
 This retrospective snapshot uses eventual delivery status. Partial August and limited history can make recent and one-date groups appear smaller or larger than in a complete customer history.
 
-[SQL](../sql/05_rfm.sql) · [All eight segments](../data/05_rfm.csv) · [Python](../operations.py) · [Portfolio](../README.md)
+[SQL](../sql/05_rfm.sql) · [All eight segments](../data/05_rfm.csv) · [Portfolio](../README.md) · [Analysis code](../scripts/q05_q10/analyze.py) · [Chart code](../scripts/q05_q10/charts.py)

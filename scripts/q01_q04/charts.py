@@ -130,3 +130,42 @@ def geography(states):
         c.dot(x(b),y,GREEN,7)
         c.label(914,y+6,f'{b-a:+.2f}',18,GREEN if b>=a else RED,'end',True)
     c.save('spending')
+
+
+def bars(name,title,subtitle,items):
+    import xml.etree.ElementTree as ET
+    from html import escape
+    h=148+52*len(items)
+    svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{h}" viewBox="0 0 960 {h}"><title>{escape(title)}</title><rect width="960" height="{h}" fill="#f5f8fa"/><g font-family="Arial,sans-serif" fill="#153450">']
+    def label(x,y,t,size=17,weight=400,anchor='start'):
+        svg.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(t)}</text>')
+    label(32,44,title,26,700)
+    label(32,77,subtitle,17)
+    peak=max(x[1] for x in items)
+    for i,(title,v,disp) in enumerate(items):
+        y=128+52*i
+        label(32,y,title)
+        color='#007868' if i==0 else '#386791'
+        svg.append(f'<rect x="240" y="{y-19}" width="{v*476/peak:.2f}" height="24" rx="3" fill="{color}"/>')
+        label(928,y,disp,18,700,'end')
+    svg.append('</g></svg>')
+    doc=''.join(svg)
+    ET.fromstring(doc)
+    Path('images/'+name+'.svg').write_text(doc)
+
+if __name__ == '__main__':
+    import csv
+
+    def load(name):
+        with Path('data',name+'.csv').open(newline='', encoding='utf-8') as f:
+            return list(csv.DictReader(f))
+
+    months, cats, states, repeat = map(load, (
+        '01_monthly', '02_category', '03_state', '04_repeat'))
+    trend(months)
+    pareto(cats)
+    matrix(cats)
+    geography(states)
+    bars('states','Contribution to national revenue growth','Top five customer states  /  January–June 2018 vs. January–June 2017',[(l,float(r['growth_brl']),r['growth_share_pct']+'%') for l,r in zip(['São Paulo','Minas Gerais','Rio de Janeiro','Paraná','Rio Grande do Sul'],states)] if [r['state_code'] for r in states[:5]]==['SP','MG','RJ','PR','RS'] else [(r['state_code'],float(r['growth_brl']),r['growth_share_pct']+'%') for r in states[:5]])
+    n=[int(r['repeat_buyers']) for r in repeat]
+    bars('repeat','When did buyers return for the first time?',f'Each buyer appears once  /  Share of {n[-1]:,} buyers returning by day 90',[(label,v,f'{v:,} buyers   ·   {v/n[-1]:.1%}') for label,v in zip(['Days 1–30','Days 31–60','Days 61–90'],[n[0],n[1]-n[0],n[2]-n[1]])])
