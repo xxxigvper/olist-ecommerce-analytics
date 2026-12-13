@@ -1,0 +1,9 @@
+promise,route,orders,late,late_pct
+<=14,Interstate,1139,75,6.5847
+<=14,Same state,10791,670,6.2089
+15-21,Interstate,8437,1049,12.4333
+15-21,Same state,14602,677,4.6364
+22-28,Interstate,27397,2460,8.9791
+22-28,Same state,6919,181,2.6160
+29+,Interstate,23988,1377,5.7404
+29+,Same state,1922,32,1.6649

@@ -1,6 +1,12 @@
-# Olist | Sales growth and repeat purchases
+# Olist | Sales growth, customer experience and seller performance
 
 **Product revenue grew 181.61% year over year in the first half of 2018. Did buyers also return more often?** Among buyers first observed in January–April, 90-day repeat purchase rates were similar in 2017 (1.17%) and 2018 (1.22%). The number of buyers in those cohorts grew from 7,104 to 26,486.
+
+**Where should operations start?** Just 5.08% of measured deliveries took more than 29.15 days and accounted for 57.64% of late orders. Of 21 high-revenue sellers flagged for low ratings, 16 still crossed the threshold when only responses after receipt were counted.
+
+[Explore delivery times](docs/06_delivery.md) · [Check the role of review timing](docs/07_reviews.md) · [See the seller shortlist](docs/09_sellers.md)
+
+![Share of low ratings by delay and response timing](images/07_reviews.png)
 
 ## Data preparation
 
@@ -16,6 +22,12 @@ The notebook converts nine raw CSVs into eight local exports. It parses timestam
 | [Q2 · Product categories](docs/02_product_category_analysis.md) | Identify the categories that sustain sales and those gaining ground. | [SQL](sql/02_category.sql) · [CSV](data/02_category.csv) |
 | [Q3 · Geographic growth](docs/03_geographic_analysis.md) | Compare buyer reach, order frequency and spend across states. | [SQL](sql/03_state.sql) · [CSV](data/03_state.csv) |
 | [Q4 · Repeat purchases](docs/04_customer_retention.md) | Select a follow-up window for a second-purchase experiment. | [SQL](sql/04_repeat.sql) · [CSV](data/04_repeat.csv) · [Cohorts](data/04_cohorts.csv) |
+| [Q5 · Customer value](docs/05_rfm.md) | Select a reactivation audience using eight mutually exclusive RFM segments. | [SQL](sql/05_rfm.sql) · [Segments](data/05_rfm.csv) |
+| [Q6 · Delivery delays](docs/06_delivery.md) | Prioritize routes by missed promises and inspect the long tail with percentiles and IQR. | [SQL](sql/06_delivery.sql) · [Routes](data/06_delivery.csv) · [Promises](data/06_promises.csv) |
+| [Q7 · Customer ratings](docs/07_reviews.md) | Check whether the relationship survives a change in review timing. | [SQL](sql/07_reviews.sql) · [Ratings](data/07_reviews.csv) · [Gaps](data/07_gap.csv) |
+| [Q8 · Seller concentration](docs/08_concentration.md) | Find the exact seller count covering 80% of revenue. | [SQL](sql/08_sellers.sql) · [Curve](data/08_concentration.csv) |
+| [Q9 · Seller performance](docs/09_sellers.md) | Screen high-revenue sellers for recurring service issues. | [SQL](sql/09_attribution.sql) · [Matrix](data/09_matrix.csv) · [Screen](data/09_seller_screen.csv) |
+| [Q10 · Installments](docs/10_installments.md) | Compare basket values and check category mix before designing a test. | [SQL](sql/10_installments.sql) · [Bands](data/10_installments.csv) · [Categories](data/10_category_check.csv) |
 
 ## Warehouse model
 
@@ -41,16 +53,29 @@ All 3,095 seller IDs match the seller dimension. Q3 groups sales by customer sta
 
 The [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) feeds a local MySQL 8 warehouse. These exports cover September 2016 through August 2018. August is partial. Missing months have no imputed sales. The monthly query leaves growth blank if the preceding calendar month is absent.
 
-The warehouse retains all order statuses. Q1–Q4 use purchase dates for delivered orders. The 96,478 delivered orders contain 110,197 lines worth R$13,221,498.11 in product sales. Adding freight gives R$15,419,773.75 in GMV. Product sales differ from platform earnings. A single order may span categories.
+The warehouse retains all order statuses. All ten analyses use delivered orders. Q4 has a fixed follow-up cutoff. Q5–Q10 document their additional eligibility rules. The 96,478 delivered orders contain 110,197 lines worth R$13,221,498.11 in product sales. Adding freight gives R$15,419,773.75 in GMV. Product sales differ from platform earnings. A single order may span categories.
 
 ## Reproduce
 
 1. To explore the snapshot, open any CSV under [data](data/) in Tableau. Percentage fields use percentage points, so 1.30 means 1.30%.
-2. To rerun the SQL, use MySQL 8 with the existing olist_ecommerce schema and read access to fact_order_items, dim_customer, mart_sales_monthly and dim_product. For a fresh build with your own cleaned CSVs, follow the [warehouse guide](warehouse/README.md). It excludes raw customer records and credentials.
-3. Run each SQL file in Workbench or run the following from the repository root with Python 3 and the MySQL command-line client. Set MYSQL_LOGIN_PATH to your own local login path.
+2. Select the olist_ecommerce schema in MySQL 8 and use a local login path with read access to its tables. For a fresh build with your own cleaned CSVs, follow the [warehouse guide](warehouse/README.md). It excludes raw customer records and credentials.
+3. For Q1–Q4, run each SQL file in Workbench or run the following from the repository root with Python 3 and the MySQL command-line client. Set MYSQL_LOGIN_PATH to your own local login path.
 
 ```sh
 MYSQL_LOGIN_PATH=chatgpt python3 refresh.py
 ```
 
 The [refresh script](refresh.py) exports five aggregate CSVs and rebuilds six SVGs with [chart functions](charts.py). It compares category revenue with monthly revenue, state totals with first-half sales and orders, and cohort totals with each cumulative return count. The written findings describe the delivered-order snapshot and need review after a data refresh.
+
+
+### Reproduce Q5–Q10
+
+Use Python 3.11 in a dedicated environment. Run Q1–Q4 first for a fresh monthly baseline. SQL prepares the buyer, order and seller inputs. [Python](operations.py) computes quantiles, confidence intervals, RFM rules and checks against Q1. The Q9 screen reuses Q7 reviews and Q8 ranks. [Chart code](operations_charts.py) reads only aggregate CSVs.
+
+```sh
+python3 -m pip install -r requirements.txt
+MYSQL_LOGIN_PATH=chatgpt python3 operations.py
+python3 operations_charts.py
+```
+
+These six SQL files return intermediate data. The Python run produces 11 CSVs and the chart script produces six PNGs. Order rows and seller IDs stay local. Only summary data and seller-level aggregates keyed by rank are published. Review the written conclusions and chart annotations after changing the input snapshot.

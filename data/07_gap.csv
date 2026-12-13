@@ -1,0 +1,3 @@
+scope,reviews,on_time_pct,late_pct,gap_pp,lower_pp,upper_pp,spearman
+All responses,95824,9.2685,62.4040,53.1355,51.9247,54.3311,-0.1764
+After delivery,91170,9.2524,19.4022,10.1498,8.4264,11.9950,-0.0644
