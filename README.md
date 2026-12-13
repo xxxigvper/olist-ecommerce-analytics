@@ -11,6 +11,26 @@
 | [Q3 · Geographic growth](docs/03_geographic_analysis.md) | Compare buyer reach, order frequency and spend across states. | [SQL](sql/03_state.sql) · [CSV](data/03_state.csv) |
 | [Q4 · Repeat purchases](docs/04_customer_retention.md) | Select a follow-up window for a second-purchase experiment. | [SQL](sql/04_repeat.sql) · [CSV](data/04_repeat.csv) · [Cohorts](data/04_cohorts.csv) |
 
+## Warehouse model
+
+Three star schemas share customer and purchase date dimensions. The diagram shows logical relationships from each fact to its dimensions. The full warehouse includes seven staging tables, four dimensions, three facts and six reporting marts.
+
+```mermaid
+erDiagram
+    dim_product |o..o{ fact_order_items : product_id
+    dim_seller |o..o{ fact_order_items : seller_id
+    dim_customer |o..o{ fact_order_items : customer_id
+    dim_date |o..o{ fact_order_items : purchase_date
+    dim_customer |o..o{ fact_payments : customer_id
+    dim_date |o..o{ fact_payments : date_key
+    dim_customer |o..o{ fact_reviews : customer_id
+    dim_date |o..o{ fact_reviews : date_key
+```
+
+[Table definitions and validation](warehouse/README.md) · [DBML for dbdiagram.io](model/olist.dbml) · [Build SQL](warehouse/)
+
+**Coverage warning.** The current seller dimension covers 309 of 3,095 seller IDs in the item fact. Seller location comparisons require a corrected load. The geographic analysis uses customer state.
+
 ## Data and scope
 
 The [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) feeds a local MySQL 8 warehouse. These exports cover September 2016 through August 2018. August is partial. Missing months have no imputed sales. The monthly query leaves growth blank if the preceding calendar month is absent.
@@ -20,7 +40,7 @@ The sales marts count R$13,219,045.68 in item prices from 110,180 lines with mat
 ## Reproduce
 
 1. To explore the snapshot, open any CSV under [data](data/) in Tableau. Percentage fields use percentage points, so 1.30 means 1.30%.
-2. To rerun the SQL, use MySQL 8 with the existing olist_ecommerce schema and read access to fact_order_items, dim_customer, mart_sales_monthly and dim_product. This analysis repository starts from those prepared tables. It excludes raw customer records and credentials.
+2. To rerun the SQL, use MySQL 8 with the existing olist_ecommerce schema and read access to fact_order_items, dim_customer, mart_sales_monthly and dim_product. For a fresh build with your own cleaned CSVs, follow the [warehouse guide](warehouse/README.md). It excludes raw customer records and credentials.
 3. Run each SQL file in Workbench or run the following from the repository root with Python 3 and the MySQL command-line client. Set MYSQL_LOGIN_PATH to your own local login path.
 
 ```sh

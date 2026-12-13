@@ -1,0 +1,87 @@
+// Olist | Three stars sharing customer and purchase date
+// Logical joins only. MySQL enforces the four dimension primary keys.
+Table dim_customer {
+  customer_id varchar(50) [pk]
+  customer_unique_id varchar(50)
+  customer_zip_code_prefix int
+  customer_city varchar(100)
+  customer_state varchar(10)
+}
+
+Table dim_date {
+  date_key date [pk]
+  year year
+  quarter int
+  month int
+  month_name varchar(9)
+  day int
+  weekday_name varchar(9)
+  week_of_year int
+}
+
+Table dim_product {
+  product_id varchar(50) [pk]
+  product_category_name varchar(100)
+  product_category_name_english varchar(100)
+  product_weight_g int
+  product_length_cm int
+  product_height_cm int
+  product_width_cm int
+}
+
+Table dim_seller {
+  seller_id varchar(50) [pk]
+  seller_zip_code_prefix int
+  seller_city varchar(100)
+  seller_state varchar(10)
+}
+
+Table fact_order_items {
+  order_id varchar(50)
+  customer_id varchar(50)
+  product_id varchar(50)
+  seller_id varchar(50)
+  purchase_date date
+  price decimal(12,2)
+  freight_value decimal(12,2)
+  delivery_days int
+  delay_days int
+  is_delayed int
+  is_missing_order_info int [not null]
+  Note: 'One item line. The source order_item_id is absent from this fact.'
+}
+
+Table fact_payments {
+  order_id varchar(50)
+  customer_id varchar(50)
+  date_key date
+  payment_sequential int
+  payment_type varchar(50)
+  payment_installments int
+  payment_value decimal(12,2)
+  is_missing_order_info int [not null]
+  Note: 'One payment sequence per order. Date refers to purchase.'
+}
+
+Table fact_reviews {
+  review_id varchar(50)
+  order_id varchar(50)
+  customer_id varchar(50)
+  date_key date
+  review_score int
+  review_comment_title text
+  review_comment_message text
+  review_creation_date datetime
+  review_answer_timestamp datetime
+  is_missing_order_info int [not null]
+  Note: 'One order and review pair. Date key refers to purchase.'
+}
+
+Ref: fact_order_items.customer_id > dim_customer.customer_id
+Ref: fact_order_items.purchase_date > dim_date.date_key
+Ref: fact_order_items.product_id > dim_product.product_id
+Ref: fact_order_items.seller_id > dim_seller.seller_id
+Ref: fact_payments.customer_id > dim_customer.customer_id
+Ref: fact_payments.date_key > dim_date.date_key
+Ref: fact_reviews.customer_id > dim_customer.customer_id
+Ref: fact_reviews.date_key > dim_date.date_key
