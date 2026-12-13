@@ -4,7 +4,7 @@
 
 **Higher order volume accounted for the entire sales increase.** Product revenue rose R$3.55 million between the first halves of 2017 and 2018. Lower average order value offset R$145,505 of the gain. For capacity planning, the order count and the timing of demand matter as much as the sales total.
 
-![Monthly product sales and GMV from January 2017 to July 2018](../images/sales.svg)
+![Monthly product sales and GMV from January 2017 to July 2018](../images/01_sales.svg)
 
 ## What happened in November?
 

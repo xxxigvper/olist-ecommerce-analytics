@@ -55,7 +55,7 @@ def trend(months):
             c.dot(a,b,color,4,rows[i]['month_start']+'  R$'+rows[i][key])
         c.label(889,pts[-1][1]+offset,name,16,color,bold=True)
     c.label(x(10),120,'Nov 2017',16,INK,'middle',True)
-    c.save('sales')
+    c.save('01_sales')
 
 
 def pareto(cats):
@@ -77,7 +77,7 @@ def pareto(cats):
     for i in (0,5,10,cut,30,45,60,len(cats)):
         c.label(x(i),404,i,15,anchor='middle')
     c.label(490,429,'Categories ranked by revenue',15,GRAY,'middle')
-    c.save('categories')
+    c.save('02_categories')
 
 
 def matrix(cats):
@@ -106,7 +106,7 @@ def matrix(cats):
             name,dx,dy=labels[r['category']]
             c.label(a+dx,b+dy,name,15,color,'middle',True)
     c.label(490,477,'Product revenue growth vs. H1 2017',16,GRAY,'middle')
-    c.save('matrix')
+    c.save('02_category_matrix')
 
 
 def geography(states):
@@ -129,7 +129,7 @@ def geography(states):
         c.dot(x(a),y,BLUE,7)
         c.dot(x(b),y,GREEN,7)
         c.label(914,y+6,f'{b-a:+.2f}',18,GREEN if b>=a else RED,'end',True)
-    c.save('spending')
+    c.save('03_spending')
 
 
 def bars(name,title,subtitle,items):
@@ -166,6 +166,6 @@ if __name__ == '__main__':
     pareto(cats)
     matrix(cats)
     geography(states)
-    bars('states','Contribution to national revenue growth','Top five customer states  /  January–June 2018 vs. January–June 2017',[(l,float(r['growth_brl']),r['growth_share_pct']+'%') for l,r in zip(['São Paulo','Minas Gerais','Rio de Janeiro','Paraná','Rio Grande do Sul'],states)] if [r['state_code'] for r in states[:5]]==['SP','MG','RJ','PR','RS'] else [(r['state_code'],float(r['growth_brl']),r['growth_share_pct']+'%') for r in states[:5]])
+    bars('03_states','Contribution to national revenue growth','Top five customer states  /  January–June 2018 vs. January–June 2017',[(l,float(r['growth_brl']),r['growth_share_pct']+'%') for l,r in zip(['São Paulo','Minas Gerais','Rio de Janeiro','Paraná','Rio Grande do Sul'],states)] if [r['state_code'] for r in states[:5]]==['SP','MG','RJ','PR','RS'] else [(r['state_code'],float(r['growth_brl']),r['growth_share_pct']+'%') for r in states[:5]])
     n=[int(r['repeat_buyers']) for r in repeat]
-    bars('repeat','When did buyers return for the first time?',f'Each buyer appears once  /  Share of {n[-1]:,} buyers returning by day 90',[(label,v,f'{v:,} buyers   ·   {v/n[-1]:.1%}') for label,v in zip(['Days 1–30','Days 31–60','Days 61–90'],[n[0],n[1]-n[0],n[2]-n[1]])])
+    bars('04_repeat','When did buyers return for the first time?',f'Each buyer appears once  /  Share of {n[-1]:,} buyers returning by day 90',[(label,v,f'{v:,} buyers   ·   {v/n[-1]:.1%}') for label,v in zip(['Days 1–30','Days 31–60','Days 61–90'],[n[0],n[1]-n[0],n[2]-n[1]])])

@@ -4,7 +4,7 @@
 
 **São Paulo generated 42.22% of the national increase.** Minas Gerais and Rio de Janeiro each gained about 2,960 active buyers. Minas Gerais added more revenue because its buyers spent more per order while Rio buyers spent less.
 
-![Five largest state contributions to H1 growth](../images/states.svg)
+![Five largest state contributions to H1 growth](../images/03_states.svg)
 
 ## Did revenue become more concentrated?
 
@@ -18,7 +18,7 @@ São Paulo's share rose from 36.24% to 40.10%. Together, São Paulo, Minas Gerai
 | Minas Gerais | 1,677 → 4,638 | 1.0256 → 1.0209 | 127.62 → 137.81 | R$433,034 |
 | Rio de Janeiro | 1,839 → 4,805 | 1.0228 → 1.0246 | 147.06 → 138.97 | R$407,519 |
 
-![Average product spend per buyer in the five largest contributors](../images/spending.svg)
+![Average product spend per buyer in the five largest contributors](../images/03_spending.svg)
 
 Revenue equals active buyers × orders per buyer × AOV. Replacing those factors in that order, starting from H1 2017, gives the following contributions in thousands of BRL. Values use unrounded ratios and are rounded independently for display.
 

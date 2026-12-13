@@ -2,7 +2,7 @@
 
 **The first 30 days accounted for 462 of 905 observed returns within 90 days.** A first-month experiment could reach buyers early, but this timing alone cannot establish whether an incentive would generate additional sales.
 
-![First return by interval](../images/repeat.svg)
+![First return by interval](../images/04_repeat.svg)
 
 | Days since first purchase | First returns in interval | Cumulative buyers | Cumulative rate |
 |---|---:|---:|---:|

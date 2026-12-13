@@ -6,7 +6,7 @@
 
 ## How concentrated were sales?
 
-![The first 18 categories account for 81.29% of product revenue](../images/categories.svg)
+![The first 18 categories account for 81.29% of product revenue](../images/02_categories.svg)
 
 The top five categories generated 39.83% of sales and the top ten generated 62.43%. The first 17 reached 79.69%. Adding Pet Shop brought the total to **81.29% across 18 of 72 groups**. Use those 18 groups to prioritize stock availability reviews. Keep a separate watchlist for smaller categories with rising demand.
 
@@ -28,7 +28,7 @@ Watches & Gifts sold 38% fewer items than Health & Beauty, yet trailed by only R
 | Health & Beauty | R$160,252 | R$532,809 | R$372,557 | 10.48% |
 | Bed, Bath & Table | R$135,077 | R$417,063 | R$281,985 | 7.93% |
 
-![H1 sales and year-over-year growth for 22 categories with a minimum baseline](../images/matrix.svg)
+![H1 sales and year-over-year growth for 22 categories with a minimum baseline](../images/02_category_matrix.svg)
 
 The vertical line marks national growth of 181.61%. The horizontal line marks median H1 2018 sales of R$152,205 among the 22 named categories with at least 100 H1 2017 orders. This screening rule reduces the effect of very small baselines. It applies only to this chart.
 
