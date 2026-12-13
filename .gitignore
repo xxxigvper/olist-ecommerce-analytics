@@ -1,0 +1,7 @@
+.DS_Store
+.env*
+*.cnf
+raw_data/
+clean_data/
+__pycache__/
+.ipynb_checkpoints/
