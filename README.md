@@ -9,7 +9,7 @@
 | [Q1 · Monthly sales and GMV](docs/01_revenue_gmv_analysis.md) | Size fulfillment capacity around peak demand and separate order volume from basket value. | [SQL](sql/01_monthly.sql) · [CSV](data/01_monthly.csv) |
 | [Q2 · Product categories](docs/02_product_category_analysis.md) | Identify the categories that sustain sales and those gaining ground. | [SQL](sql/02_category.sql) · [CSV](data/02_category.csv) |
 | [Q3 · Geographic growth](docs/03_geographic_analysis.md) | Compare buyer reach, order frequency and spend across states. | [SQL](sql/03_state.sql) · [CSV](data/03_state.csv) |
-| [Q4 · Repeat purchases](docs/retention.md) | Select a follow-up window for a second-purchase experiment. | [SQL](sql/04_repeat.sql) · [CSV](data/04_repeat.csv) · [Cohorts](data/04_cohorts.csv) |
+| [Q4 · Repeat purchases](docs/04_customer_retention.md) | Select a follow-up window for a second-purchase experiment. | [SQL](sql/04_repeat.sql) · [CSV](data/04_repeat.csv) · [Cohorts](data/04_cohorts.csv) |
 
 ## Data and scope
 

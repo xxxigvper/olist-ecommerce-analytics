@@ -37,4 +37,4 @@ In São Paulo, spend per buyer fell 4.37% despite the much larger buyer base. In
 
 ## Scope and checks
 
-Each period covers January through June. Buyers are distinct customer_unique_id values within a state and period. A buyer can appear in multiple states. Higher active buyer counts do not establish how many customers were newly acquired. The 27 regional rows reconcile to national orders and revenue in each period. [Q4 measures repeat purchases](retention.md) using distinct dates rather than order counts.
+Each period covers January through June. Buyers are distinct customer_unique_id values within a state and period. A buyer can appear in multiple states. Higher active buyer counts do not establish how many customers were newly acquired. The 27 regional rows reconcile to national orders and revenue in each period. [Q4 measures repeat purchases](04_customer_retention.md) using distinct dates rather than order counts.
