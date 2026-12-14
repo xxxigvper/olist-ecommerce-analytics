@@ -4,7 +4,7 @@
 
 **Test a day-14 reminder.** Compare day-30 repeat rates against a randomized holdout. Check day 90 for purchases that simply shifted earlier.
 
-[**Tableau · Customers**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/02Customers) · Cumulative return rate at 30, 60 and 90 days (bottom left)
+[**Tableau · Customers**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/02Customers) · 90-day return rate by first purchase (bottom left). Select a cohort by purchase date.
 
 <details>
 <summary>Cohort SQL, eligibility and proposed experiment</summary>

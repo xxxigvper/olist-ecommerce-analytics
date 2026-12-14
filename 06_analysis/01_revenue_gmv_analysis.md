@@ -4,7 +4,7 @@
 
 **Plan staffing around daily peaks.** November 24 alone accounted for 15.18% of November 2017 sales. Check campaign dates before treating this spike as seasonal.
 
-[**Tableau · Sales**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) · Monthly sales and delivered orders (left column)
+[**Tableau · Sales**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) · Compare sales and delivered orders by day, week or month (left column).
 
 <details>
 <summary>Sales decomposition, peak demand and scope</summary>
@@ -22,7 +22,7 @@
 
 **Peak demand.** November 2017 sales rose 52.37% month over month to R$987,765. Orders rose 62.77% to 7,289 while AOV fell 6.39% to R$135.51. The peak day generated R$149,916.58. Sales fell 26.50% in December. Track dispatch delays and cancellations during the next campaign.
 
-**Scope.** Product sales sum item prices. GMV includes freight. AOV divides sales by distinct delivered orders. The CSV retains 23 observed months. Tableau shows monthly sales and orders from January 2017 through August 2018. August is partial. Growth requires consecutive months. [Category totals](02_product_category_analysis.md) reconcile to monthly sales and GMV.
+**Scope.** Product sales sum item prices. GMV includes freight. AOV divides sales by distinct delivered orders. The CSV retains 23 observed months. Tableau covers September 15, 2016 through August 29, 2018. Both boundary months are partial. Growth requires consecutive months. [Category totals](02_product_category_analysis.md) reconcile to monthly sales and GMV.
 
 </details>
 

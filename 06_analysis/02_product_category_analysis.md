@@ -4,7 +4,7 @@
 
 **Protect availability in the top 18 categories** covering 81.29% of sales. Test expansion in Baby, which grew 521.74% from a small base and contributed 4.90% of the national increase.
 
-[**Tableau · Sales**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) · Top seven categories by sales (top right)
+[**Tableau · Sales**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) · Sales by basket category (top right). Mixed baskets are separate here. The table below uses item sales.
 
 <details>
 <summary>Pareto cutoff, prices and growth contribution</summary>

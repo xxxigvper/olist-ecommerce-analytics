@@ -4,7 +4,7 @@
 
 **Test clearer financing terms at checkout.** Randomize within category and basket size. Track contribution after fees per eligible session, conversion and cancellations.
 
-[**Tableau · Customers**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/02Customers) · Median basket by installment plan (bottom right)
+[**Tableau · Customers**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/02Customers) · Average basket by payment plan (bottom right). The table below shows the median and upper percentiles.
 
 Buyers may choose installments because they already have an expensive basket. These orders alone cannot establish the effect of offering credit.
 

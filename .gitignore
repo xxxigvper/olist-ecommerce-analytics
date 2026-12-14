@@ -12,3 +12,6 @@ __pycache__/
 
 /03_warehouse/local/
 /.kiro/
+
+# Tableau recovery files
+.~*.twbr

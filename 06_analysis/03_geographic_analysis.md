@@ -4,7 +4,7 @@
 
 **Test complementary products in São Paulo.** Track incremental spend per eligible buyer and monitor conversion.
 
-[**Tableau · Sales**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) · Share of H1 sales growth by state (bottom right)
+[**Tableau · Sales**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) · Select a state and compare January–June of each year. The bottom-right chart shows sales for the selected dates.
 
 <details>
 <summary>Regional comparison and three-factor decomposition</summary>

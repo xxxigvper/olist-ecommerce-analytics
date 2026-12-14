@@ -4,9 +4,9 @@
 
 **Start with seller rank 5.** This seller had 240 low ratings and only 89 late orders. At least **151 low ratings** came from on-time orders. Inspect product complaints before attributing the problem to delivery.
 
-[**Tableau · Operations**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · Sellers flagged for low ratings by sales tier (bottom right)
+[**Tableau · Operations**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · Set **Seller group** to **Flagged twice** and compare late deliveries with low ratings.
 
-The Tableau chart counts 21 flagged sellers in the top sales quartile and 31 in the other quartiles using all reviews. Restricting responses to those at or after receipt retained 16 of the 21 flagged sellers in the top quartile and added four others.
+Using all reviews, the screen flagged 21 sellers in the top sales quartile and 31 in the other quartiles. Restricting responses to those at or after receipt retained 16 of the 21 flagged sellers in the top quartile and added four others.
 
 <details>
 <summary>Seller examples and statistical screening rules</summary>

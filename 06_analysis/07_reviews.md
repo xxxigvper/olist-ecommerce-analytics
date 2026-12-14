@@ -4,7 +4,7 @@
 
 **Separate feedback during delivery from feedback after receipt.** Buyers submitted 70.11% of late-order reviews before delivery, compared with 0.20% for on-time orders.
 
-[**Tableau · Operations**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · Low ratings by delay and review timing (top right)
+[**Tableau · Operations**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · Compare all responses with responses at or after delivery (bottom row).
 
 The two samples include different buyers. The smaller gap cannot tell us whether a given buyer felt better after delivery.
 

@@ -1,0 +1,67 @@
+"""Compare Tableau's packaged daily source with the published Olist analyses."""
+from pathlib import Path
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+EXPORTS = ROOT / "04_extraction" / "03_exports"
+
+
+def match(actual, expected):
+    np.testing.assert_allclose(actual, expected, atol=0.005, rtol=0)
+
+
+def main():
+    with ZipFile(ROOT / "05_visualization" / "Olist.twbx") as package:
+        workbook, = [n for n in package.namelist() if n.endswith(".twb")]
+        xml = ElementTree.fromstring(package.read(workbook))
+        with package.open("Data/Daily.csv") as source:
+            df = pd.read_csv(source, parse_dates=["Purchased"])
+
+    controls = ("Purchased", "State", "Category", "Route", "SellerGroup")
+    expected = {str(i): field for i, field in enumerate(controls, 1)}
+    sheets = xml.findall("worksheets/worksheet")
+    dashboards = xml.findall("dashboards/dashboard")
+    assert len(sheets) == 24 and len(dashboards) == 3
+    for sheet in sheets:
+        filters = sheet.findall("table/view/filter")
+        groups = {f.get("filter-group"): f.get("column").split(":")[1] for f in filters}
+        assert groups == expected, sheet.get("name")
+    for dashboard in dashboards:
+        assert len(dashboard.findall("zones/zone[@type-v2='filter']")) == len(controls)
+        assert dashboard.find("zones/zone[@param='[Parameters].[Grain]']") is not None
+    assert df["Returned"].le(df["Eligible"]).all()
+    assert df["Eligible"].le(df["NewBuyers"]).all()
+    assert df["Misses"].le(df["Measured"]).all()
+
+    monthly = pd.read_csv(EXPORTS / "01_monthly.csv", parse_dates=["month_start"])
+    totals = df.groupby(df.Purchased.dt.to_period("M"))[["Orders", "Revenue", "Freight"]].sum()
+    assert totals.index.equals(pd.PeriodIndex(monthly.month_start, freq="M"))
+    match(totals.values, monthly[["total_orders", "total_revenue", "total_freight"]].values)
+    by_day = df.groupby("Purchased").Revenue.sum()
+    match(by_day.groupby(by_day.index.to_period("M")).max(), monthly.peak_sales_brl)
+
+    repeat = pd.read_csv(EXPORTS / "04_repeat.csv").set_index("days_after_first").loc[90]
+    match([df.Eligible.sum(), df.Returned.sum()], [repeat.eligible_buyers, repeat.repeat_buyers])
+    routes = pd.read_csv(EXPORTS / "06_delivery.csv").set_index("route").drop("All")
+    match(df.groupby("Route")[["Measured", "Misses"]].sum().loc[routes.index].values,
+          routes[["orders", "late"]].values)
+    sellers = pd.read_csv(EXPORTS / "09_seller_screen.csv")
+    screen = sellers.query("sales_band == 'High' and risk == 'Flagged' and post_screen == 'Flagged'")
+    subset = df[df.SellerGroup == "Flagged twice"]
+    match([subset.Orders.sum(), subset.Revenue.sum()], [screen.orders.sum(), screen.revenue.sum()])
+
+    # Reconcile the same H1 slice under daily, Monday-week and monthly grouping.
+    sp = df[(df.State == "SP") & df.Purchased.between("2018-01-01", "2018-06-30")]
+    reference = pd.read_csv(EXPORTS / "03_state.csv").set_index("state_code").loc["SP"]
+    for grain in ("D", "W-SUN", "M"):
+        buckets = sp.groupby(sp.Purchased.dt.to_period(grain))[["Orders", "Revenue"]].sum()
+        match(buckets.sum().values, [reference.orders_18, reference.revenue_18])
+    print(f"Matched {len(df):,} daily groups, {len(sheets)} sheets and {len(dashboards)} dashboards.")
+
+
+if __name__ == "__main__":
+    main()

@@ -40,3 +40,20 @@ Use delivered orders by purchase date. The snapshot spans September 2016 to Augu
 | Seller concentration | Running sum of ranked seller item sales ÷ all sales × 100 | [Q8](08_concentration.md). Smallest rank reaching 80% before rounding. |
 | Seller screen | Lower 95% Wilson bound for a seller’s low-score rate exceeds the pooled eligible review rate | [Q9](09_sellers.md). Single-seller orders and ≥50 reviews. High sales ≥ P75 among eligible sellers. Post-delivery screen recomputes the benchmark and requires 50 qualifying answers. |
 | Attributed sales share | Single-seller sales ÷ all item sales for that seller × 100 | Q9 uses only single-seller orders for service attribution. The rank references Q8 full sales. |
+
+## Tableau filters
+
+[Daily SQL](../04_extraction/01_sql/11_tableau_daily.sql) groups delivered baskets by purchase date and the dimensions used in Tableau. Each order contributes once. The dashboard divides filtered totals to calculate rates and average order value. A blank rate means the denominator is zero.
+
+| Control | Effect |
+|---|---|
+| View by | Day, Monday-start week or calendar month. Changes trend granularity only. |
+| Purchase date | Inclusive range. The first and last buckets may be partial. No sales are imputed for missing dates. |
+| Customer state | Shipping destination. The chart groups smaller states, but the filter lists all 27. |
+| Basket category | Seven leading categories, other categories and mixed baskets. Q2 allocates each item separately. |
+| Delivery route | Same state, interstate or multi-seller. Late rates exclude missing arrival dates. |
+| Seller group | **Flagged twice** isolates single-seller orders from the 16 high-sales sellers in Q9. Other single-seller orders and multi-seller orders form separate groups. |
+
+**Customers.** Filters select first purchases for acquisition and retention. If a buyer has multiple first-day orders, the lowest order ID breaks the tie. A return counts on any later purchase date within 90 days, even outside the selection. Eligibility ends May 2, 2018. Segment sales count all selected orders using the August 30 RFM classification. The payment chart shows mean basket value. Q10 reports medians and percentiles separately.
+
+**Operations.** Q8 ranks and Q9 flags use the full history. The top 533 sellers' share equals their item sales in the selection divided by all selected item sales. The two review charts use the latest response per measured order, first for all responses, then only those at or after receipt.

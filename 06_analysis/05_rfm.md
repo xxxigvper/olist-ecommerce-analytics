@@ -4,7 +4,7 @@
 
 **Test a category-specific reminder** against a randomized holdout. Measure incremental 90-day margin per assigned buyer after discounts and contact costs.
 
-[**Tableau · Customers**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/02Customers) · Sales share and buyer share by RFM segment (top row)
+[**Tableau · Customers**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/02Customers) · Sales by RFM segment (top right). The segment definitions stay fixed as you filter orders.
 
 **RFM** groups buyers by recency (days since purchase), frequency (distinct purchase dates) and monetary value (total product spend).
 

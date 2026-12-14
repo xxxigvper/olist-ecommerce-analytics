@@ -4,7 +4,7 @@
 
 **Monitor stock availability for the first 149 sellers.** Use automated alerts for ranks 150–533 and the [service review](09_sellers.md) to prioritize follow-up.
 
-[**Tableau · Operations**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · Cumulative sales share by seller rank (bottom left)
+[**Tableau · Operations**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · The top 533 sellers’ share changes with your selection. The ranking uses the full history.
 
 <details>
 <summary>Pareto calculation and sales concentration by rank</summary>

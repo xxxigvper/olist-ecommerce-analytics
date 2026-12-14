@@ -4,13 +4,15 @@ I analyzed **96,478 delivered orders** (R$13.22M in product sales) to explain gr
 
 **Tableau Public** · [Sales](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) · [Customers](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/02Customers) · [Operations](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · [All 10 analyses](#analysis-guide)
 
+**Try it** · In Sales, set **View by** to **Day** and select November 24, 2017. The peak day shows 1,147 delivered orders and R$149,917 in sales. Use **Revert** to reset.
+
 | Skill | What I did | Evidence |
 | --- | --- | --- |
 | **SQL · MySQL 8** | Calculated a 1.30% 90-day repeat rate using window functions. | [Query](04_extraction/01_sql/04_repeat.sql) · [Results](04_extraction/03_exports/04_repeat.csv) |
 | **Python · pandas** | Cleaned nine CSVs and detected 2,786 missing seller records in MySQL. | [Notebook](02_cleaning/data_cleansing.ipynb) · [Audit](03_warehouse/README.md#data-quality-findings) |
 | **Data modeling** | Built three fact tables with shared customer and date dimensions. | [ER diagram](03_warehouse/model/README.md#entity-relationships) · [SQL](03_warehouse/03_facts.sql) |
 | **Statistical analysis** | Flagged sellers with unusually high 1–2 star rates using Wilson intervals. | [Python](04_extraction/02_python/02_q05_q10.py) · [Seller results](04_extraction/03_exports/09_seller_screen.csv) |
-| **Tableau** | Built 12 charts across three dashboards. | [Workbook](https://github.com/xxxigvper/olist-ecommerce-analytics/raw/refs/heads/main/05_visualization/Olist.twbx) |
+| **Tableau** | Built three dashboards with shared filters, 12 charts and 12 dynamic KPIs. | [Workbook](https://github.com/xxxigvper/olist-ecommerce-analytics/raw/refs/heads/main/05_visualization/Olist.twbx) |
 
 ## Which sellers need a closer look?
 
@@ -18,7 +20,7 @@ For late orders, **70% of reviews came in before delivery**. Excluding pre-deliv
 
 [**16 of 103 sellers in the top sales quartile**](06_analysis/09_sellers.md) exceeded the threshold in both samples. I’d review their on-time orders first for recurring product complaints.
 
-[![Tableau Operations dashboard showing late deliveries, low ratings, seller concentration and flagged sellers](https://public.tableau.com/static/images/Ol/Olist-BrazilianE-CommerceAnalytics/03Operations/1.png)](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations)
+[![Tableau Operations dashboard showing late deliveries, low ratings, seller concentration and seller filters](https://public.tableau.com/static/images/Ol/Olist-BrazilianE-CommerceAnalytics/03Operations/1.png)](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations)
 
 [Open in Tableau](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · [Review timing](06_analysis/07_reviews.md) · [SQL](04_extraction/01_sql/07_reviews.sql) · [Confidence intervals](04_extraction/03_exports/07_gap.csv)
 
@@ -51,8 +53,10 @@ flowchart TD
     D --> F[SQL and Python analysis]
     E --> F
     F --> H[16 aggregate CSVs]
-    H --> I[3 Tableau dashboards]
-    I --> J[Findings and recommendations]
+    F --> K[Daily MySQL aggregates]
+    K --> I[3 Tableau dashboards]
+    H --> J[Findings and recommendations]
+    I --> J
 ```
 
 ### Warehouse model
@@ -78,7 +82,7 @@ erDiagram
 <details>
 <summary>Rebuild the extracts and open the Tableau workbook</summary>
 
-Open [Olist.twbx](05_visualization/Olist.twbx) in Tableau to explore all 12 charts offline. The workbook includes 96 aggregate rows. Each worksheet filters to one metric.
+Open [Olist.twbx](05_visualization/Olist.twbx) in Tableau to explore all 12 charts offline. Choose **Day**, **Week** or **Month** for the trend lines. Set the purchase date range, customer state, basket category, delivery route and seller group to filter all three tabs. [Metric definitions](06_analysis/kpi_dictionary.md#tableau-filters) explain which cohorts stay fixed.
 
 To rebuild the 16 CSVs, follow the [cleaning](02_cleaning/README.md) and [warehouse](03_warehouse/README.md#build-order) guides. From the repository root, use Python 3.11 and the MySQL 8 client. Replace `olist_reader` with your read-only login path for `olist_ecommerce`.
 
@@ -89,7 +93,7 @@ MYSQL_LOGIN_PATH=olist_reader python3 run_all.py
 
 [run_all.py](run_all.py) runs Q1–Q4 before Q5–Q10 and checks totals. Q9 reuses the Q7 reviews and Q8 seller ranks. The CSVs use a 0–100 scale for percentages.
 
-The workbook is a snapshot. If the data changes, update the aggregate input, refresh the Tableau extract, check the KPI labels and annotations, then republish to Tableau Public.
+For Tableau, run the [daily query](04_extraction/01_sql/11_tableau_daily.sql) against the same warehouse. Export the result as UTF-8 `Daily.csv` with headers, replace the text source in Tableau, refresh the Hyper extract and republish. Some daily groups contain a single order. Run [the workbook check](04_extraction/02_python/03_check_tableau.py) to compare its embedded CSV with the published results and verify the filter assignments.
 
 </details>
 

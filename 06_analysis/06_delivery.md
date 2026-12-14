@@ -4,7 +4,7 @@
 
 **Audit carrier handoffs in the 22–28 day group first.** Track P95 delivery time and late orders per 1,000 while keeping promised windows fixed.
 
-[**Tableau · Operations**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · Late delivery rate by route (top left)
+[**Tableau · Operations**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · Compare late rates over time and by route (top row).
 
 **Long deliveries and late deliveries differ.** Orders taking over 29.15 days made up 5.08% of measured orders and 57.64% of late deliveries.
 
