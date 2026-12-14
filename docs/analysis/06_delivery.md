@@ -2,7 +2,7 @@
 
 **Interstate shipments with 22–28 days promised produced 2,460 late orders, 37.65% of all late deliveries.** The 15–21 day interstate band had a higher late rate (12.43%) but fewer misses (1,049). Start with the larger pool if the goal is to prevent the most missed promises.
 
-![Delivery time percentiles by route](../images/06_delivery.png)
+![Delivery time percentiles by route](../../images/06_delivery.png)
 
 ## Reading the percentiles
 
@@ -29,4 +29,4 @@ Keep these orders in the analysis. A long delivery can still meet its promise, a
 
 One row per delivered order. Eight orders lack an actual delivery date and are excluded. Multi-seller orders form their own group before state comparison. The promise table covers only single-seller orders. Lead time measures elapsed seconds divided by 86,400. A miss means receipt on a later calendar date than promised. Quantiles use linear interpolation.
 
-[SQL](../sql/06_delivery.sql) · [Route distribution](../data/06_delivery.csv) · [Promise bands](../data/06_promises.csv) · [Portfolio](../README.md) · [Analysis code](../scripts/q05_q10/analyze.py) · [Chart code](../scripts/q05_q10/charts.py)
+[SQL](../../sql/analysis/06_delivery.sql) · [Route distribution](../../data/exports/06_delivery.csv) · [Promise bands](../../data/exports/06_promises.csv) · [Portfolio](../../README.md) · [Analysis code](../../scripts/q05_q10/analyze.py) · [Chart code](../../scripts/q05_q10/charts.py)

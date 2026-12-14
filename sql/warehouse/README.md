@@ -1,12 +1,12 @@
 # Olist warehouse | MySQL 8
 
-[Portfolio](../README.md) · [Editable diagram source](../model/olist.dbml) · [Validation queries](05_checks.sql)
+[Portfolio](../../README.md) · [Editable diagram source](../../model/olist.dbml) · [Validation queries](05_checks.sql)
 
 ## How the tables fit together
 
 The warehouse contains **three stars sharing two dimensions**. This arrangement is a fact constellation. Each order item points directly to the customer, purchase date, product and seller. Payments and reviews reuse the customer and purchase date. City and state stay in the customer and seller dimensions. Product category stays in the product dimension. These attributes would require additional lookup tables in a snowflake design.
 
-The [DBML file](../model/olist.dbml) includes every column of the seven analytical tables. Paste it into a new [dbdiagram.io](https://dbdiagram.io/d) diagram to explore the model. The four primary keys are enforced in MySQL. The eight relationships describe joins used for analysis. MySQL does not enforce foreign keys here. Missing keys and unmatched dimension rows are possible.
+The [DBML file](../../model/olist.dbml) includes every column of the seven analytical tables. Paste it into a new [dbdiagram.io](https://dbdiagram.io/d) diagram to explore the model. The four primary keys are enforced in MySQL. The eight relationships describe joins used for analysis. MySQL does not enforce foreign keys here. Missing keys and unmatched dimension rows are possible.
 
 | Table | What one row represents | Key or join rule | Rows |
 |---|---|---|---:|
@@ -22,12 +22,12 @@ The payment and review pairs are unique in this snapshot. There are no declared 
 
 ## Build order
 
-Start with the [Python preparation guide](../notebook/README.md) to produce the cleaned CSVs. The scripts describe the current warehouse. They create new tables without dropping existing objects. Use an empty MySQL 8 instance for a rebuild. The analysis refresh does not run these scripts.
+Start with the [Python preparation guide](../../notebook/README.md) to produce the cleaned CSVs. The scripts describe the current warehouse. They create new tables without dropping existing objects. Use an empty MySQL 8 instance for a rebuild. The analysis refresh does not run these scripts.
 
 1. Run [01_staging.sql](01_staging.sql). Import the seven cleaned UTF-8 CSVs with headers into their matching tables. Use column names, preserve quoted multiline review fields, and map empty fields to NULL. The source names product_name_lenght and product_description_lenght retain their spelling.
-2. Check the import log. From the repository root, run `MYSQL_LOGIN_PATH=chatgpt python3 warehouse/verify_staging.py` with Python 3.10+ and your own MySQL login path. The [read-only check](verify_staging.py) compares every row by key and reports missing, extra and changed records. Resolve differences before step 3. The orders CSV includes 19 columns. Keep missing dates and delivery flags as NULL.
+2. Check the import log. From the repository root, run `MYSQL_LOGIN_PATH=olist_reader python3 sql/warehouse/verify_staging.py` with Python 3.10+ and your own MySQL login path. The [read-only check](verify_staging.py) compares every row by key and reports missing, extra and changed records. Resolve differences before step 3. The orders CSV includes 19 columns. Keep missing dates and delivery flags as NULL.
 3. Run [02_dimensions.sql](02_dimensions.sql), [03_facts.sql](03_facts.sql) and [04_marts.sql](04_marts.sql) in order. Each fact uses a left join to the staged order header and flags missing matches.
-4. Run [05_checks.sql](05_checks.sql) before using the [analysis queries](../sql/). A complete source reload can produce different totals from the historical extracts. Reconcile the differences before replacing those extracts.
+4. Run [05_checks.sql](05_checks.sql) before using the [analysis queries](../analysis). A complete source reload can produce different totals from the historical extracts. Reconcile the differences before replacing those extracts.
 
 | Clean file | Staging table | Downstream use |
 |---|---|---|
@@ -74,4 +74,4 @@ Seller location was missing on 99,508 previously matched lines. The seller corre
 
 ## Category normalization
 
-Fresh builds normalize category labels in the dimension step. For a warehouse built before that change, run the [one-time update](migrations/normalize_categories.sql) with write access and then [verify the data](05_checks.sql). Both final mismatch counts should equal zero. The update preserves physical measurements and staging. The original marts already grouped blank labels as unknown. See the [data dictionary](../docs/data_dictionary.md#missing-category-policy) for scope.
+Fresh builds normalize category labels in the dimension step. For a warehouse built before that change, run the [one-time update](migrations/normalize_categories.sql) with write access and then [verify the data](05_checks.sql). Both final mismatch counts should equal zero. The update preserves physical measurements and staging. The original marts already grouped blank labels as unknown. See the [data dictionary](../../docs/dictionaries/data_dictionary.md#missing-category-policy) for scope.

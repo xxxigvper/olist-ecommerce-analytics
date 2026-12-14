@@ -157,7 +157,7 @@ if __name__ == '__main__':
     import csv
 
     def load(name):
-        with Path('data',name+'.csv').open(newline='', encoding='utf-8') as f:
+        with Path('data/exports',name+'.csv').open(newline='', encoding='utf-8') as f:
             return list(csv.DictReader(f))
 
     months, cats, states, repeat = map(load, (

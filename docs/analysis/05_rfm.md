@@ -2,7 +2,7 @@
 
 **One group generated R$6.29 million, or 47.57% of sales.** These 17,847 buyers spent at least R$154.74 on a single observed purchase date and had no purchase in the final 90 days. They represent 19.12% of buyers. They are a useful audience for a reactivation test, although past spending alone gives no estimate of likely returns.
 
-![Sales shares across eight customer segments](../images/05_rfm.png)
+![Sales shares across eight customer segments](../../images/05_rfm.png)
 
 ## Why separate spend from frequency?
 
@@ -47,4 +47,4 @@ The RFM split is mutually exclusive and collectively exhaustive (MECE). Every on
 
 This retrospective snapshot uses eventual delivery status. Partial August and limited history can make recent and one-date groups appear smaller or larger than in a complete customer history.
 
-[SQL](../sql/05_rfm.sql) · [All eight segments](../data/05_rfm.csv) · [Portfolio](../README.md) · [Analysis code](../scripts/q05_q10/analyze.py) · [Chart code](../scripts/q05_q10/charts.py)
+[SQL](../../sql/analysis/05_rfm.sql) · [All eight segments](../../data/exports/05_rfm.csv) · [Portfolio](../../README.md) · [Analysis code](../../scripts/q05_q10/analyze.py) · [Chart code](../../scripts/q05_q10/charts.py)

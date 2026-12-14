@@ -8,7 +8,7 @@ from decimal import Decimal
 from pathlib import Path
 
 MYSQL = os.getenv("MYSQL") or shutil.which("mysql") or "/usr/local/mysql/bin/mysql"
-CLEAN = Path(os.getenv("OLIST_CLEAN_DIR", "clean_data"))
+CLEAN = Path(os.getenv("OLIST_CLEAN_DIR", "data/processed"))
 KEYS = {"order_items": 2, "reviews": 2, "payments": 2}
 
 

@@ -2,7 +2,7 @@
 
 **The top 533 of 2,970 sellers generated 80.02% of product sales.** The business exceeds the conventional 80/20 benchmark. Its exposure is spread across hundreds of sellers, with the largest accounting for 1.72%.
 
-![Cumulative seller revenue with the exact 80 percent crossing](../images/08_concentration.png)
+![Cumulative seller revenue with the exact 80 percent crossing](../../images/08_concentration.png)
 
 | Highest-ranked sellers | Share of sellers | Share of sales |
 |---:|---:|---:|
@@ -28,4 +28,4 @@ The Pareto curve asks two questions. Read upward from 20% of sellers to find the
 
 Each delivered item contributes its price once to its seller, even on a multi-seller order. The 2,970 active sellers are a subset of 3,095 in the dimension. Rank by revenue descending with seller ID as a tie-breaker. Divide cumulative sales by R$13,221,498.11 and take the first rank reaching 80% before rounding. The extract keeps each percentage step rounded up to whole sellers, the top one and ten, and both sides of the crossing.
 
-[SQL](../sql/08_sellers.sql) · [Cumulative curve](../data/08_concentration.csv) · [Portfolio](../README.md) · [Analysis code](../scripts/q05_q10/analyze.py) · [Chart code](../scripts/q05_q10/charts.py)
+[SQL](../../sql/analysis/08_sellers.sql) · [Cumulative curve](../../data/exports/08_concentration.csv) · [Portfolio](../../README.md) · [Analysis code](../../scripts/q05_q10/analyze.py) · [Chart code](../../scripts/q05_q10/charts.py)

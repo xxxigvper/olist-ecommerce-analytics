@@ -10,7 +10,7 @@ import pandas as pd
 
 
 def extract(name):
-    sql = Path('sql', name + '.sql').read_text()
+    sql = Path('sql/analysis', name + '.sql').read_text()
     cmd = [os.getenv('MYSQL') or shutil.which('mysql') or '/usr/local/mysql/bin/mysql',
            '--login-path=' + os.getenv('MYSQL_LOGIN_PATH', 'chatgpt'),
            '--protocol=TCP', '-h127.0.0.1', '-B', '-D', 'olist_ecommerce']
@@ -38,7 +38,7 @@ def same_money(x, y):
 
 
 outputs = {}
-monthly = pd.read_csv('data/01_monthly.csv')
+monthly = pd.read_csv('data/exports/01_monthly.csv')
 orders = monthly.total_orders.sum()
 sales = monthly.total_revenue.sum()
 
@@ -200,4 +200,4 @@ for name, frame in outputs.items():
     for col in ['late','measured','size_once','size_split']:
         if col in frame:
             frame[col] = frame[col].astype(int)
-    frame.to_csv(Path('data',name+'.csv'), index=False, float_format='%.4f')
+    frame.to_csv(Path('data/exports',name+'.csv'), index=False, float_format='%.4f')

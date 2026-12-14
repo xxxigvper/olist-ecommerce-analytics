@@ -1,14 +1,14 @@
 # Preparing the Olist data
 
-[Open the executed notebook](data_cleansing.ipynb) · [MySQL build order](../warehouse/README.md) · [Portfolio](../README.md)
+[Open the executed notebook](data_cleansing.ipynb) · [MySQL build order](../sql/warehouse/README.md) · [Portfolio](../README.md)
 
 The Python step reads nine CSV files and produces eight. It adds eleven fields to orders, joins the English category lookup to products and preserves the grain of each base table. Seven exports feed MySQL. Geolocation stays separate because one ZIP prefix can match many observations.
 
 ## Run locally
 
-1. Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract its nine CSV files directly into `raw_data/` at the repository root. The first cell lists the expected filenames.
+1. Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract its nine CSV files directly into `data/raw/` at the repository root. The first cell lists the expected filenames.
 2. Use Python 3.11 with the [tested dependencies](../requirements.txt). From the repository root, run the commands below in a dedicated environment.
-3. Select the matching kernel in Jupyter and run all cells in order. By default the notebook writes to `clean_data/`. Use the optional environment variables below to read a different directory or protect prior exports.
+3. Select the matching kernel in Jupyter and run all cells in order. By default the notebook writes to `data/processed/`. Use the optional environment variables below to read a different directory or protect prior exports.
 
 ```sh
 python -m pip install -r requirements.txt jupyterlab
@@ -18,7 +18,7 @@ python -m jupyterlab notebook/data_cleansing.ipynb
 For example, to compare with an existing export, start Jupyter with a separate destination.
 
 ```sh
-OLIST_RAW_DIR="$PWD/raw_data" OLIST_CLEAN_DIR="$PWD/clean_data/comparison" python -m jupyterlab notebook/data_cleansing.ipynb
+OLIST_RAW_DIR="$PWD/data/raw" OLIST_CLEAN_DIR="$PWD/data/processed/comparison" python -m jupyterlab notebook/data_cleansing.ipynb
 ```
 
 Both data directories are ignored by Git. The notebook shows aggregate results only. No database credentials are needed to run the Python step.
@@ -42,4 +42,4 @@ The six relationship checks found zero unmatched rows before import. A second ch
 
 - **Delivery timing.** Compare delivery and estimate by calendar date. Of 96,478 delivered orders, 96,470 have an actual delivery date and 6,534 arrived late (6.77%). All 2,965 orders without actual delivery timestamps retain a null flag across statuses.
 - **Category coverage.** The source has 610 products without a category. Another 13 have a category without a translation. The left join retains all of them.
-- **Handoff to MySQL.** Source checks cannot establish that every CSV record was loaded. The [staging audit](../warehouse/README.md#data-quality-findings) compares the exported files with the reporting database.
+- **Handoff to MySQL.** Source checks cannot establish that every CSV record was loaded. The [staging audit](../sql/warehouse/README.md#data-quality-findings) compares the exported files with the reporting database.

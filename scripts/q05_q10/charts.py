@@ -17,7 +17,7 @@ plt.rcParams.update({'font.size':12, 'text.color':NAVY, 'axes.labelcolor':MUTED,
 
 
 def read(name):
-    return pd.read_csv(Path('data',name+'.csv'))
+    return pd.read_csv(Path('data/exports',name+'.csv'))
 
 
 def canvas(title, sub, left=.21, height=5.6):

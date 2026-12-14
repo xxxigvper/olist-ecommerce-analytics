@@ -10,11 +10,11 @@ def export(file):
     if result.returncode:
         raise SystemExit(result.stderr)
     rows=list(csv.reader(result.stdout.splitlines(),delimiter='\t'))
-    with open(P('data')/(file.stem+'.csv'),'w',newline='') as f:
+    with open(P('data/exports')/(file.stem+'.csv'),'w',newline='') as f:
         csv.writer(f,lineterminator='\n').writerows([['' if x=='NULL' else x for x in row] for row in rows])
     return [dict(zip(rows[0],row)) for row in rows[1:]]
 names = ['01_monthly', '02_category', '03_state', '04_cohorts', '04_repeat']
-months, cats, states, cohorts, repeat = [export(P('sql') / (name + '.sql')) for name in names]
+months, cats, states, cohorts, repeat = [export(P('sql/analysis') / (name + '.sql')) for name in names]
 def total(rows,key):
     return sum(Decimal(r[key]) for r in rows)
 assert total(months,'total_revenue')==total(cats,'total_revenue')
