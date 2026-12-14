@@ -1,12 +1,12 @@
 # Olist warehouse | MySQL 8
 
-[Portfolio](../README.md) · [Editable diagram source](model/olist.dbml) · [Validation queries](05_checks.sql)
+[Portfolio](../README.md) · [Full Mermaid ERD](model/README.md) · [Validation queries](05_checks.sql)
 
 ## How the tables fit together
 
 The warehouse contains **three stars sharing two dimensions**. This arrangement is a fact constellation. Each order item points directly to the customer, purchase date, product and seller. Payments and reviews reuse the customer and purchase date. City and state stay in the customer and seller dimensions. Product category stays in the product dimension. These attributes would require additional lookup tables in a snowflake design.
 
-The [DBML file](model/olist.dbml) includes every column of the seven analytical tables. Paste it into a new [dbdiagram.io](https://dbdiagram.io/d) diagram to explore the model. The four primary keys are enforced in MySQL. The eight relationships describe joins used for analysis. MySQL does not enforce foreign keys here. Missing keys and unmatched dimension rows are possible.
+The [model guide](model/README.md) shows all 57 columns and eight logical joins. GitHub renders the diagram directly. Open the [Mermaid source](model/olist.mmd) to edit the diagram.
 
 | Table | What one row represents | Key or join rule | Rows |
 |---|---|---|---:|

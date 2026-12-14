@@ -46,7 +46,7 @@ Follow the folders in numerical order for a full rebuild. To review the results,
 |---|---|---|
 | [01 Source](01_source/README.md) | Download and unpack the original Kaggle dataset. | Nine local CSVs in `01_source/raw/` |
 | [02 Cleaning](02_cleaning/README.md) | Run the [Python notebook](02_cleaning/data_cleansing.ipynb) to check keys, translate categories and derive delivery measures. | Eight local CSVs in `02_cleaning/processed/` |
-| [03 Warehouse](03_warehouse/README.md) | Import seven files into staging, reconcile them and build the [model](03_warehouse/model/olist.dbml). | Dimensions, facts and marts documented in the [data dictionary](03_warehouse/data_dictionary.md) |
+| [03 Warehouse](03_warehouse/README.md) | Import seven files into staging, reconcile them and build the [model](03_warehouse/model/README.md). | Dimensions, facts and marts documented in the [data dictionary](03_warehouse/data_dictionary.md) |
 | [04 Extraction](04_extraction/) | Run the [SQL queries](04_extraction/01_sql/) through the [Python scripts](04_extraction/02_python/) in order. | [16 aggregate tables](04_extraction/03_exports/) |
 | [05 Visualization](05_visualization/) | Run the [chart and HTML scripts](05_visualization/01_scripts/) and review the Tableau snapshot separately. | [12 charts](05_visualization/02_charts/) and [dashboards](05_visualization/03_dashboard/) |
 | [06 Analysis](06_analysis/) | Interpret the metrics, check denominators and document recommendations. | Q1–Q10 reports and [KPI definitions](06_analysis/kpi_dictionary.md) |
@@ -73,7 +73,7 @@ The [notebook](02_cleaning/data_cleansing.ipynb) preserves source keys and missi
 
 ## Warehouse model
 
-Three star schemas share customer and purchase date dimensions. The diagram shows logical relationships from each fact to its dimensions. The full warehouse includes seven staging tables, four dimensions, three facts and six reporting marts.
+Three star schemas share customer and purchase date dimensions. [View the detailed model](03_warehouse/model/README.md) for column types, primary keys and join examples. The diagram shows logical relationships from each fact to its dimensions. The full warehouse includes seven staging tables, four dimensions, three facts and six reporting marts.
 
 ```mermaid
 erDiagram
@@ -87,7 +87,7 @@ erDiagram
     dim_date |o..o{ fact_reviews : date_key
 ```
 
-[Table definitions and validation](03_warehouse/README.md) · [DBML for dbdiagram.io](03_warehouse/model/olist.dbml) · [Build SQL](03_warehouse)
+[Table definitions and validation](03_warehouse/README.md) · [Full Mermaid ERD with all 57 columns](03_warehouse/model/README.md) · [Build SQL](03_warehouse)
 
 ## Analysis guide
 

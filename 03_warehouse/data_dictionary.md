@@ -1,6 +1,6 @@
 # Data dictionary
 
-[Portfolio](../README.md) · [KPI dictionary](../06_analysis/kpi_dictionary.md) · [Model](model/olist.dbml) · [Warehouse guide](README.md)
+[Portfolio](../README.md) · [KPI dictionary](../06_analysis/kpi_dictionary.md) · [Model](model/README.md) · [Warehouse guide](README.md)
 
 The [Olist source](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) contains nine files. The [notebook](../02_cleaning/data_cleansing.ipynb) merges the category lookup into products. Geolocation remains a separate local export because joining repeated coordinates by ZIP prefix would multiply sales. The other seven exports populate staging. All money is in BRL. Timestamps retain source clock time.
 

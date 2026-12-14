@@ -1,0 +1,87 @@
+erDiagram
+    dim_customer |o..o{ fact_order_items : "customer_id"
+    dim_date |o..o{ fact_order_items : "purchase_date"
+    dim_product |o..o{ fact_order_items : "product_id"
+    dim_seller |o..o{ fact_order_items : "seller_id"
+    dim_customer |o..o{ fact_payments : "customer_id"
+    dim_date |o..o{ fact_payments : "date_key"
+    dim_customer |o..o{ fact_reviews : "customer_id"
+    dim_date |o..o{ fact_reviews : "date_key"
+
+    dim_customer {
+        varchar(50) customer_id PK
+        varchar(50) customer_unique_id
+        int customer_zip_code_prefix
+        varchar(100) customer_city
+        varchar(10) customer_state
+    }
+
+    dim_date {
+        date date_key PK
+        year year
+        int quarter
+        int month
+        varchar(9) month_name
+        int day
+        varchar(9) weekday_name
+        int week_of_year
+    }
+
+    dim_product {
+        varchar(50) product_id PK
+        varchar(100) product_category_name
+        varchar(100) product_category_name_english
+        int product_weight_g
+        int product_length_cm
+        int product_height_cm
+        int product_width_cm
+    }
+
+    dim_seller {
+        varchar(50) seller_id PK
+        int seller_zip_code_prefix
+        varchar(100) seller_city
+        varchar(10) seller_state
+    }
+
+    fact_order_items {
+        varchar(50) order_id
+        int order_item_id
+        varchar(50) customer_id
+        varchar(50) order_status
+        varchar(50) product_id
+        varchar(50) seller_id
+        date purchase_date "joins dim_date.date_key"
+        decimal price "DECIMAL(12,2)"
+        decimal freight_value "DECIMAL(12,2)"
+        int delivery_days
+        int delay_days
+        int is_delayed
+        int is_missing_order_info "NOT NULL"
+    }
+
+    fact_payments {
+        varchar(50) order_id
+        varchar(50) customer_id
+        varchar(50) order_status
+        date date_key
+        int payment_sequential
+        varchar(50) payment_type
+        int payment_installments
+        decimal payment_value "DECIMAL(12,2)"
+        int is_missing_order_info "NOT NULL"
+    }
+
+    fact_reviews {
+        varchar(50) review_id
+        varchar(50) order_id
+        varchar(50) customer_id
+        varchar(50) order_status
+        date date_key
+        int review_score
+        text review_comment_title
+        text review_comment_message
+        datetime review_creation_date
+        datetime review_answer_timestamp
+        int is_missing_order_info "NOT NULL"
+    }
