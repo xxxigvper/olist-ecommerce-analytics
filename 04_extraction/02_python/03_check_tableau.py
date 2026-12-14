@@ -22,16 +22,25 @@ def main():
             df = pd.read_csv(source, parse_dates=["Purchased"])
 
     controls = ("Purchased", "State", "Category", "Route", "SellerGroup")
-    expected = {str(i): field for i, field in enumerate(controls, 1)}
+    # Use explicit shared filter groups for all five controls.
+    expected = {str(i): field for i, field in enumerate(controls, 3)}
     sheets = xml.findall("worksheets/worksheet")
     dashboards = xml.findall("dashboards/dashboard")
     assert len(sheets) == 24 and len(dashboards) == 3
+    hidden = xml.findall("windows/window[@class='worksheet'][@hidden='true']")
+    assert {w.get("name") for w in hidden} == {w.get("name") for w in sheets}
+    param = xml.find("datasources/datasource[@name='Parameters']/column")
+    assert [m.get("value").strip('"') for m in param.findall("members/member")] == ["Day", "Week", "Month"]
+    assert param.get("value") == '"Month"'
     for sheet in sheets:
         filters = sheet.findall("table/view/filter")
         groups = {f.get("filter-group"): f.get("column").split(":")[1] for f in filters}
         assert groups == expected, sheet.get("name")
     for dashboard in dashboards:
-        assert len(dashboard.findall("zones/zone[@type-v2='filter']")) == len(controls)
+        cards = dashboard.findall("zones/zone[@type-v2='filter']")
+        assert {card.get("param").split(":")[1] for card in cards} == set(controls)
+        visible = {z.get("name") for z in dashboard.findall("zones/zone") if z.get("name") and not z.get("type-v2")}
+        assert len(visible) == 8 and all(card.get("name") in visible for card in cards)
         assert dashboard.find("zones/zone[@param='[Parameters].[Grain]']") is not None
     assert df["Returned"].le(df["Eligible"]).all()
     assert df["Eligible"].le(df["NewBuyers"]).all()
@@ -41,6 +50,8 @@ def main():
     totals = df.groupby(df.Purchased.dt.to_period("M"))[["Orders", "Revenue", "Freight"]].sum()
     assert totals.index.equals(pd.PeriodIndex(monthly.month_start, freq="M"))
     match(totals.values, monthly[["total_orders", "total_revenue", "total_freight"]].values)
+    peak = df.loc[df.Purchased == "2017-11-24", ["Orders", "Revenue"]].sum()
+    match(peak.values, [1147, 149916.58])
     by_day = df.groupby("Purchased").Revenue.sum()
     match(by_day.groupby(by_day.index.to_period("M")).max(), monthly.peak_sales_brl)
 
