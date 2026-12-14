@@ -1,16 +1,29 @@
 # Olist | E-commerce growth and delivery performance
 
-[**Open the interactive dashboard**](https://xxxigvper.github.io/olist-ecommerce-analytics/) · [Offline HTML](https://github.com/xxxigvper/olist-ecommerce-analytics/raw/refs/heads/main/dashboard/index.html) · [Explore Q1–Q10](#analysis-guide) · [Reproduce](#reproduce)
+[**Tableau Public**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) · [Interactive HTML](https://xxxigvper.github.io/olist-ecommerce-analytics/) · [Download Tableau workbook](https://github.com/xxxigvper/olist-ecommerce-analytics/raw/refs/heads/main/dashboard/Olist.twbx) · [Offline HTML](https://github.com/xxxigvper/olist-ecommerce-analytics/raw/refs/heads/main/dashboard/index.html) · [Explore Q1–Q10](#analysis-guide) · [Reproduce](#reproduce)
 
-![MySQL 8](https://img.shields.io/badge/MySQL-8-185570) ![Python 3.11](https://img.shields.io/badge/Python-3.11-315ea4) ![pandas](https://img.shields.io/badge/pandas-150458) ![Jupyter](https://img.shields.io/badge/Jupyter-b8541c) ![Git](https://img.shields.io/badge/Git-444444)
+![MySQL 8](https://img.shields.io/badge/MySQL-8-185570) ![Python 3.11](https://img.shields.io/badge/Python-3.11-315ea4) ![pandas](https://img.shields.io/badge/pandas-150458) ![Jupyter](https://img.shields.io/badge/Jupyter-b8541c) ![Tableau Public](https://img.shields.io/badge/Tableau-Public-22577a) ![Git](https://img.shields.io/badge/Git-444444)
 
 ## Business objectives
 
 What drove sales growth, and where should Olist invest next? This analysis compares order volume with basket value, identifies buyers for a retention test and prioritizes late deliveries and seller issues for investigation.
 
+The **Tableau workbook** contains 12 charts across three dashboards. Use the links below or open [Olist.twbx](dashboard/Olist.twbx) in Tableau Public Desktop and select a tab.
+
+| Dashboard | What to look for |
+| --- | --- |
+| [01 Sales](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) | Compare monthly order volume with product sales, then check which categories lead and which states contributed to growth. |
+| [02 Customers](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/02Customers) | Compare each RFM segment’s buyer share with its sales share. The 90-day return rate excludes buyers without enough follow-up. |
+| [03 Operations](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) | Compare low ratings across delay bands using all reviews and reviews submitted after receipt. Check how many sellers account for 80% of sales. |
+
+<details>
+<summary>HTML dashboard preview and controls</summary>
+
 [![Dashboard preview showing sales, GMV, delivered orders, average order value, monthly trends and top categories](dashboard/preview.png)](https://xxxigvper.github.io/olist-ecommerce-analytics/)
 
-The dashboard has three views. Compare sales periods in **Overview**, switch between buyer and sales shares in **Customers**, or change the review window in **Operations & sellers**. Fixed panels keep their own denominators. The downloaded HTML works offline.
+The **HTML dashboard** shown above has three views. Compare sales periods in **Overview**, switch between buyer and sales shares in **Customers**, or change the review window in **Operations & sellers**. Fixed panels keep their own denominators. The downloaded HTML works offline.
+
+</details>
 
 ## Executive summary
 
@@ -95,7 +108,7 @@ erDiagram
 | Understand the data | [Source and file layout](data/README.md) · [Data dictionary](docs/dictionaries/data_dictionary.md) · [KPI definitions](docs/dictionaries/kpi_dictionary.md) |
 | Prepare the warehouse | [Notebook](notebook/README.md) · [Build and validate](sql/warehouse/README.md) · [Model](model/olist.dbml) |
 | Trace a result | [SQL](sql/analysis/) → [Python](scripts/) → [Exports](data/exports/) → [Charts](images/) → [Reports](docs/analysis/) |
-| Refresh the dashboard | [Build script](scripts/build_dashboard.py) · [Standalone HTML](dashboard/index.html) |
+| Refresh the HTML dashboard | [Build script](scripts/build_dashboard.py) · [Standalone HTML](dashboard/index.html) |
 
 Question numbers connect the files across folders. For example, follow [Q5 SQL](sql/analysis/05_rfm.sql) through [Python](scripts/q05_q10/analyze.py) to the [segments](data/exports/05_rfm.csv), [chart](images/05_rfm.png) and [report](docs/analysis/05_rfm.md).
 
@@ -117,6 +130,8 @@ python3 scripts/q01_q04/charts.py
 python3 scripts/q05_q10/charts.py
 python3 scripts/build_dashboard.py
 ```
+
+The Tableau package includes a 96-row aggregate CSV and its Hyper extract. It opens without MySQL. Each worksheet selects a single metric, so summing Amount across charts would mix units. The KPI banners and comments describe this snapshot. After changing the source data, refresh the extract from the revised aggregates, review the text in Tableau and save a new packaged workbook separately.
 
 The CSVs store 1.30% as 1.30. Review the written findings and chart annotations after changing the source snapshot. The build script refreshes both the offline HTML and the overview image. GitHub Pages serves only `index.html` from the root of `gh-pages`. When the dashboard changes, publish the rebuilt HTML there as a separate commit.
 
