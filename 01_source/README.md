@@ -11,4 +11,4 @@ Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.c
 
 Keep row-level records, review text and credentials out of Git. See [KPI definitions](../06_analysis/kpi_dictionary.md) for the population behind each percentage.
 
-[Portfolio](../README.md) · [Redraw charts without MySQL](../README.md#reproduce)
+[Portfolio](../README.md) · [Rebuild the extracts](../README.md#reproduce)

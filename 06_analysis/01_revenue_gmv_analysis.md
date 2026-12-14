@@ -4,7 +4,7 @@
 
 **Plan staffing around daily peaks.** November 24 alone accounted for 15.18% of November 2017 sales. Check campaign dates before treating this spike as seasonal.
 
-![Monthly product sales and GMV from January 2017 to July 2018](../05_visualization/02_charts/01_sales.svg)
+[**Tableau · Sales**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) · Monthly sales and delivered orders (left column)
 
 <details>
 <summary>Sales decomposition, peak demand and scope</summary>
@@ -22,8 +22,8 @@
 
 **Peak demand.** November 2017 sales rose 52.37% month over month to R$987,765. Orders rose 62.77% to 7,289 while AOV fell 6.39% to R$135.51. The peak day generated R$149,916.58. Sales fell 26.50% in December. Track dispatch delays and cancellations during the next campaign.
 
-**Scope.** Product sales sum item prices. GMV includes freight. AOV divides sales by distinct delivered orders. The CSV retains 23 observed months. The chart excludes sparse 2016 data and partial August 2018. Growth requires consecutive months. [Category totals](02_product_category_analysis.md) reconcile to monthly sales and GMV.
+**Scope.** Product sales sum item prices. GMV includes freight. AOV divides sales by distinct delivered orders. The CSV retains 23 observed months. Tableau shows monthly sales and orders from January 2017 through August 2018. August is partial. Growth requires consecutive months. [Category totals](02_product_category_analysis.md) reconcile to monthly sales and GMV.
 
 </details>
 
-[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/01_monthly.sql) · [Python](../04_extraction/02_python/01_q01_q04.py) · [Monthly CSV](../04_extraction/03_exports/01_monthly.csv) · [Chart code](../05_visualization/01_scripts/01_q01_q04.py)
+[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/01_monthly.sql) · [Python](../04_extraction/02_python/01_q01_q04.py) · [Monthly CSV](../04_extraction/03_exports/01_monthly.csv)

@@ -4,7 +4,7 @@
 
 **Audit carrier handoffs in the 22–28 day group first.** Track P95 delivery time and late orders per 1,000 while keeping promised windows fixed.
 
-![Delivery time percentiles by route](../05_visualization/02_charts/06_delivery.png)
+[**Tableau · Operations**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · Late delivery rate by route (top left)
 
 **Long deliveries and late deliveries differ.** Orders taking over 29.15 days made up 5.08% of measured orders and 57.64% of late deliveries.
 
@@ -26,4 +26,4 @@ P50 is the median. P75, P90 and P95 show how long 75%, 90% and 95% of orders too
 
 </details>
 
-[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/06_delivery.sql) · [Python](../04_extraction/02_python/02_q05_q10.py) · [Delivery CSV](../04_extraction/03_exports/06_delivery.csv) · [Promises CSV](../04_extraction/03_exports/06_promises.csv) · [Chart code](../05_visualization/01_scripts/02_q05_q10.py)
+[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/06_delivery.sql) · [Python](../04_extraction/02_python/02_q05_q10.py) · [Delivery CSV](../04_extraction/03_exports/06_delivery.csv) · [Promises CSV](../04_extraction/03_exports/06_promises.csv)

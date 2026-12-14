@@ -4,9 +4,9 @@
 
 **Start with seller rank 5.** This seller had 240 low ratings and only 89 late orders. At least **151 low ratings** came from on-time orders. Inspect product complaints before attributing the problem to delivery.
 
-![Four seller groups by revenue and evidence of elevated low scores](../05_visualization/02_charts/09_matrix.png)
+[**Tableau · Operations**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · Sellers flagged for low ratings by sales tier (bottom right)
 
-The chart uses all reviews. Restricting responses to those at or after receipt retained 16 of the 21 flagged sellers in the top quartile and added four others.
+The Tableau chart counts 21 flagged sellers in the top sales quartile and 31 in the other quartiles using all reviews. Restricting responses to those at or after receipt retained 16 of the 21 flagged sellers in the top quartile and added four others.
 
 <details>
 <summary>Seller examples and statistical screening rules</summary>
@@ -28,4 +28,4 @@ Rank uses full sales from Q8. All 963 orders for rank 5 had measured delivery da
 
 </details>
 
-[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/09_attribution.sql) · [Python](../04_extraction/02_python/02_q05_q10.py) · [Review SQL](../04_extraction/01_sql/07_reviews.sql) · [Rank SQL](../04_extraction/01_sql/08_sellers.sql) · [Matrix CSV](../04_extraction/03_exports/09_matrix.csv) · [Seller results CSV](../04_extraction/03_exports/09_seller_screen.csv) · [Chart code](../05_visualization/01_scripts/02_q05_q10.py)
+[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/09_attribution.sql) · [Python](../04_extraction/02_python/02_q05_q10.py) · [Review SQL](../04_extraction/01_sql/07_reviews.sql) · [Rank SQL](../04_extraction/01_sql/08_sellers.sql) · [Matrix CSV](../04_extraction/03_exports/09_matrix.csv) · [Seller results CSV](../04_extraction/03_exports/09_seller_screen.csv)

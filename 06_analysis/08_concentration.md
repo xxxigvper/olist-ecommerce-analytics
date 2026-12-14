@@ -4,7 +4,7 @@
 
 **Monitor stock availability for the first 149 sellers.** Use automated alerts for ranks 150–533 and the [service review](09_sellers.md) to prioritize follow-up.
 
-![Cumulative seller revenue with the exact 80 percent crossing](../05_visualization/02_charts/08_concentration.png)
+[**Tableau · Operations**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · Cumulative sales share by seller rank (bottom left)
 
 <details>
 <summary>Pareto calculation and sales concentration by rank</summary>
@@ -27,4 +27,4 @@ Sales share measures exposure. Estimating lost sales would require stockout hist
 
 </details>
 
-[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/08_sellers.sql) · [Python](../04_extraction/02_python/02_q05_q10.py) · [Concentration CSV](../04_extraction/03_exports/08_concentration.csv) · [Chart code](../05_visualization/01_scripts/02_q05_q10.py)
+[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/08_sellers.sql) · [Python](../04_extraction/02_python/02_q05_q10.py) · [Concentration CSV](../04_extraction/03_exports/08_concentration.csv)

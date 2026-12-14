@@ -4,10 +4,10 @@
 
 **Protect availability in the top 18 categories** covering 81.29% of sales. Test expansion in Baby, which grew 521.74% from a small base and contributed 4.90% of the national increase.
 
-![The first 18 categories account for 81.29% of product revenue](../05_visualization/02_charts/02_categories.svg)
+[**Tableau · Sales**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) · Top seven categories by sales (top right)
 
 <details>
-<summary>Pareto cutoff, prices and growth matrix</summary>
+<summary>Pareto cutoff, prices and growth contribution</summary>
 
 **Pareto analysis.** Rank the 72 groups by sales and accumulate their shares. The top five generated 39.83%, the top ten 62.43% and the top 17 reached 79.69%. Pet Shop took the total past 80%.
 
@@ -29,12 +29,10 @@ Watches & Gifts sold 38% fewer items than Health & Beauty but averaged R$68.76 m
 | Health & Beauty | R$160,252 | R$532,809 | R$372,557 | 10.48% |
 | Bed, Bath & Table | R$135,077 | R$417,063 | R$281,985 | 7.93% |
 
-![H1 sales and year-over-year growth for 22 categories with a minimum baseline](../05_visualization/02_charts/02_category_matrix.svg)
-
-The chart compares national growth (181.61%) with median H1 2018 sales (R$152,205) for 22 named categories with at least 100 H1 2017 orders. Electronics grew 322.87% but remained below median sales. Cool Stuff grew 45.22% and stayed above the median.
+Among 22 named categories with at least 100 orders in H1 2017, median H1 2018 sales were R$152,205. National sales grew 181.61%. Electronics grew 322.87% but remained below median sales. Cool Stuff grew 45.22% and stayed above the median.
 
 Growth contribution divides each category’s change by the national change. An order may span categories. The full ranking includes R$175,967.21 (1.33%) in unknown categories. Revenue reconciles to [Q1](01_revenue_gmv_analysis.md). Costs are unavailable.
 
 </details>
 
-[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/02_category.sql) · [Python](../04_extraction/02_python/01_q01_q04.py) · [Categories CSV](../04_extraction/03_exports/02_category.csv) · [Chart code](../05_visualization/01_scripts/01_q01_q04.py)
+[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/02_category.sql) · [Python](../04_extraction/02_python/01_q01_q04.py) · [Categories CSV](../04_extraction/03_exports/02_category.csv)

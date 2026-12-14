@@ -4,7 +4,7 @@
 
 **Test a day-14 reminder.** Compare day-30 repeat rates against a randomized holdout. Check day 90 for purchases that simply shifted earlier.
 
-![First return by interval](../05_visualization/02_charts/04_repeat.svg)
+[**Tableau · Customers**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/02Customers) · Cumulative return rate at 30, 60 and 90 days (bottom left)
 
 <details>
 <summary>Cohort SQL, eligibility and proposed experiment</summary>
@@ -15,7 +15,7 @@
 | 31–60 | 261 | 723 | 1.04% |
 | 61–90 | 182 | 905 | 1.30% |
 
-The chart splits 905 returners by their first return interval. The table uses all 69,406 eligible buyers for every cumulative rate. The other 68,501 may have returned later.
+Each cumulative rate uses the same 69,406 eligible buyers. The first-return counts add up to 905. The other 68,501 may have returned later.
 
 **Cohort comparison**
 
@@ -32,4 +32,4 @@ Return counts nearly quadrupled while rates rose only 0.05 percentage points. Po
 
 </details>
 
-[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/04_repeat.sql) · [Python](../04_extraction/02_python/01_q01_q04.py) · [Cohort SQL](../04_extraction/01_sql/04_cohorts.sql) · [Cohorts CSV](../04_extraction/03_exports/04_cohorts.csv) · [Repeat buyers CSV](../04_extraction/03_exports/04_repeat.csv) · [Chart code](../05_visualization/01_scripts/01_q01_q04.py)
+[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/04_repeat.sql) · [Python](../04_extraction/02_python/01_q01_q04.py) · [Cohort SQL](../04_extraction/01_sql/04_cohorts.sql) · [Cohorts CSV](../04_extraction/03_exports/04_cohorts.csv) · [Repeat buyers CSV](../04_extraction/03_exports/04_repeat.csv)

@@ -4,7 +4,7 @@
 
 **Separate feedback during delivery from feedback after receipt.** Buyers submitted 70.11% of late-order reviews before delivery, compared with 0.20% for on-time orders.
 
-![Low ratings by delay and response time with Wilson intervals](../05_visualization/02_charts/07_reviews.png)
+[**Tableau · Operations**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · Low ratings by delay and review timing (top right)
 
 The two samples include different buyers. The smaller gap cannot tell us whether a given buyer felt better after delivery.
 
@@ -26,4 +26,4 @@ The two samples include different buyers. The smaller gap cannot tell us whether
 
 </details>
 
-[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/07_reviews.sql) · [Python](../04_extraction/02_python/02_q05_q10.py) · [Rating gap CSV](../04_extraction/03_exports/07_gap.csv) · [Reviews CSV](../04_extraction/03_exports/07_reviews.csv) · [Chart code](../05_visualization/01_scripts/02_q05_q10.py)
+[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/07_reviews.sql) · [Python](../04_extraction/02_python/02_q05_q10.py) · [Rating gap CSV](../04_extraction/03_exports/07_gap.csv) · [Reviews CSV](../04_extraction/03_exports/07_reviews.csv)

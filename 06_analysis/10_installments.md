@@ -4,7 +4,7 @@
 
 **Test clearer financing terms at checkout.** Randomize within category and basket size. Track contribution after fees per eligible session, conversion and cancellations.
 
-![Product value quartiles for five credit-card installment bands](../05_visualization/02_charts/10_installments.png)
+[**Tableau · Customers**](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/02Customers) · Median basket by installment plan (bottom right)
 
 Buyers may choose installments because they already have an expensive basket. These orders alone cannot establish the effect of offering credit.
 
@@ -27,4 +27,4 @@ Buyers may choose installments because they already have an expensive basket. Th
 
 </details>
 
-[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/10_installments.sql) · [Python](../04_extraction/02_python/02_q05_q10.py) · [Category check CSV](../04_extraction/03_exports/10_category_check.csv) · [Comparison CSV](../04_extraction/03_exports/10_comparison.csv) · [Installments CSV](../04_extraction/03_exports/10_installments.csv) · [Chart code](../05_visualization/01_scripts/02_q05_q10.py)
+[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/10_installments.sql) · [Python](../04_extraction/02_python/02_q05_q10.py) · [Category check CSV](../04_extraction/03_exports/10_category_check.csv) · [Comparison CSV](../04_extraction/03_exports/10_comparison.csv) · [Installments CSV](../04_extraction/03_exports/10_installments.csv)
