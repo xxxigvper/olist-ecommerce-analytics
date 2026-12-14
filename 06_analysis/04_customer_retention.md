@@ -1,8 +1,13 @@
-# Q4 | How quickly do customers buy again?
+# Q4 · How quickly do buyers return?
 
-**The first 30 days accounted for 462 of 905 observed returns within 90 days.** A first-month experiment could reach buyers early, but this timing alone cannot establish whether an incentive would generate additional sales.
+**1.30% of eligible buyers purchased again within 90 days** (905 of 69,406). Of those who returned, 462 did so in the first 30 days.
+
+**Test a day-14 reminder.** Compare day-30 repeat rates against a randomized holdout. Check day 90 for purchases that simply shifted earlier.
 
 ![First return by interval](../05_visualization/02_charts/04_repeat.svg)
+
+<details>
+<summary>Cohort SQL, eligibility and proposed experiment</summary>
 
 | Days since first purchase | First returns in interval | Cumulative buyers | Cumulative rate |
 |---|---:|---:|---:|
@@ -10,31 +15,21 @@
 | 31–60 | 261 | 723 | 1.04% |
 | 61–90 | 182 | 905 | 1.30% |
 
-Rates use the same 69,406 buyers throughout. The chart uses only the 905 returners. The other 68,501 buyers had no observed return within 90 days and may have returned later.
+The chart splits 905 returners by their first return interval. The table uses all 69,406 eligible buyers for every cumulative rate. The other 68,501 may have returned later.
 
-## Why use a fixed observation window?
-
-A cohort groups buyers by the month of their first observed purchase. The day-90 rate divides buyers who purchased on a second date within 90 days by all buyers eligible for the full window. The same denominator at days 30, 60 and 90 makes the cumulative rates comparable. A fixed window avoids counting buyers with too little follow-up as non-returners. The 90-day limit is a planning horizon. Longer purchase cycles may be missed.
-
-## Did repeat purchasing improve as the customer base expanded?
+**Cohort comparison**
 
 | First observed purchase | Buyers | Returned by day 90 | Rate |
 |---|---:|---:|---:|
 | Jan–Apr 2017 | 7,104 | 83 | 1.17% |
 | Jan–Apr 2018 | 26,486 | 324 | 1.22% |
 
-The count of returning buyers nearly quadrupled, but the rate moved by only 0.05 percentage points. Compare the same four calendar months because May 2018 contains only two eligible acquisition dates. Pool counts before dividing to avoid overweighting small cohorts.
+Return counts nearly quadrupled while rates rose only 0.05 percentage points. Pool counts before dividing. Compare January–April because only two May 2018 dates qualify.
 
-## Proposed experiment
+**SQL window.** Deduplicate delivered purchases by `customer_unique_id` and date, then use `ROW_NUMBER()` to identify the second date. Group by first observed purchase month. Include first purchases through May 2, 2018 for 90 days of follow-up through July 31. Earlier purchases outside this history are unknown.
 
-Randomize first-time buyers after their first order into a complementary-product reminder group and a holdout. Send the reminder on day 14 only to assigned buyers who have yet to return. Measure the day-30 repeat rate across all assigned buyers. Follow through day 90 to check whether the campaign simply brought purchases forward. Track contribution margin per assigned buyer and unsubscribes. This requires campaign assignment, cost and messaging data beyond the current extract.
+**Proposed experiment.** Randomize at first purchase. Message only assigned buyers who have yet to return on day 14. Analyze all buyers as assigned. Monitor contribution margin per buyer and unsubscribes. Campaign and cost data would be needed to estimate lift.
 
-## Method
+</details>
 
-- Match order items to customers by customer_id. Identify people by customer_unique_id and deduplicate purchase dates before ranking. Multiple orders on one day count as one purchase occasion.
-- Use the first observed date in the available history. Include dates through May 2, 2018 so each buyer has 90 days of follow-up through July 31, 2018. Exclude partial August.
-- Use delivered orders with matched headers. Earlier purchases outside the dataset and missing orders can affect who appears to be a first-time buyer.
-
-[Portfolio](../README.md) · [Analysis code](../04_extraction/02_python/01_q01_q04.py) · [Chart code](../05_visualization/01_scripts/01_q01_q04.py)
-
-[Window query](../04_extraction/01_sql/04_repeat.sql) · [Window extract](../04_extraction/03_exports/04_repeat.csv) · [Monthly cohort query](../04_extraction/01_sql/04_cohorts.sql) · [Monthly cohort extract](../04_extraction/03_exports/04_cohorts.csv)
+[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/04_repeat.sql) · [Python](../04_extraction/02_python/01_q01_q04.py) · [Cohort SQL](../04_extraction/01_sql/04_cohorts.sql) · [Cohorts CSV](../04_extraction/03_exports/04_cohorts.csv) · [Repeat buyers CSV](../04_extraction/03_exports/04_repeat.csv) · [Chart code](../05_visualization/01_scripts/01_q01_q04.py)

@@ -1,29 +1,15 @@
-# Preparing the Olist data
+# 02 · Data cleaning with pandas
 
-[Open the executed notebook](data_cleansing.ipynb) · [MySQL build order](../03_warehouse/README.md) · [Portfolio](../README.md)
+[Executed notebook](data_cleansing.ipynb) · [Staging audit](../03_warehouse/README.md#data-quality-findings) · [Portfolio](../README.md)
 
-The Python step reads nine CSV files and produces eight. It adds eleven fields to orders, joins the English category lookup to products and preserves the grain of each base table. Seven exports feed MySQL. Geolocation stays separate because one ZIP prefix can match many observations.
+I checked row keys and six relationships, derived delivery metrics and translated product categories. All six checks passed before import.
 
-## Run locally
+- **Delivery dates.** Eight of 96,478 delivered orders lacked an actual delivery date. I kept their late flags null and calculated the late rate on 96,470 orders.
+- **Product categories.** A left join kept 610 products without a category and 13 without an English translation.
+- **Geolocation.** Multiple records share a ZIP prefix. Keeping this file separate prevents joins from multiplying sales.
 
-1. Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract its nine CSV files directly into `01_source/raw/` at the repository root. The first cell lists the expected filenames.
-2. Use Python 3.11 with the [tested dependencies](../requirements.txt). From the repository root, run the commands below in a dedicated environment.
-3. Select the matching kernel in Jupyter and run all cells in order. By default the notebook writes to `02_cleaning/processed/`. Use the optional environment variables below to read a different directory or protect prior exports.
-
-```sh
-python -m pip install -r requirements.txt jupyterlab
-python -m jupyterlab 02_cleaning/data_cleansing.ipynb
-```
-
-For example, to compare with an existing export, start Jupyter with a separate destination.
-
-```sh
-OLIST_RAW_DIR="$PWD/01_source/raw" OLIST_CLEAN_DIR="$PWD/02_cleaning/processed/comparison" python -m jupyterlab 02_cleaning/data_cleansing.ipynb
-```
-
-Both data directories are ignored by Git. The notebook shows aggregate results only. No database credentials are needed to run the Python step.
-
-## What changed?
+<details>
+<summary>All eight outputs, row counts and validation rules</summary>
 
 | Output | Rows | Columns before → after | Transformation or validation |
 |---|---:|---:|---|
@@ -36,10 +22,21 @@ Both data directories are ignored by Git. The notebook shows aggregate results o
 | sellers_clean.csv | 3,095 | 4 → 4 | Verify seller IDs and item coverage |
 | geolocation_clean.csv | 1,000,163 | 5 → 5 | Report 261,831 duplicate rows and retain the original observations |
 
-The six relationship checks found zero unmatched rows before import. A second check compared each exported field against MySQL by row key after import.
+</details>
 
-## Interpretation and limits
+## Run locally
 
-- **Delivery timing.** Compare delivery and estimate by calendar date. Of 96,478 delivered orders, 96,470 have an actual delivery date and 6,534 arrived late (6.77%). All 2,965 orders without actual delivery timestamps retain a null flag across statuses.
-- **Category coverage.** The source has 610 products without a category. Another 13 have a category without a translation. The left join retains all of them.
-- **Handoff to MySQL.** Source checks cannot establish that every CSV record was loaded. The [staging audit](../03_warehouse/README.md#data-quality-findings) compares the exported files with the reporting database.
+Download the [nine source files](../01_source/README.md). From the repository root in a Python 3.11 environment, run
+
+```sh
+python -m pip install -r requirements.txt jupyterlab
+python -m jupyterlab 02_cleaning/data_cleansing.ipynb
+```
+
+Select the matching kernel and run all cells. The notebook replaces files of the same name in `02_cleaning/processed/`. Both data folders stay local. To compare results in a separate folder, set the paths before starting Jupyter.
+
+```sh
+OLIST_RAW_DIR="$PWD/01_source/raw" OLIST_CLEAN_DIR="$PWD/02_cleaning/processed/comparison" python -m jupyterlab 02_cleaning/data_cleansing.ipynb
+```
+
+Next, [import seven files into MySQL](../03_warehouse/README.md#build-order) and reconcile the staging tables by key and field.

@@ -1,33 +1,48 @@
-# Olist warehouse | MySQL 8
+# 03 · MySQL warehouse
 
-[Portfolio](../README.md) · [Full Mermaid ERD](model/README.md) · [Validation queries](05_checks.sql)
+[Mermaid ER diagram](model/README.md#entity-relationships) · [Data dictionary](data_dictionary.md) · [Portfolio](../README.md)
 
-## How the tables fit together
+**7 staging tables → 4 dimensions and 3 facts → 6 reporting marts**
 
-The warehouse contains **three stars sharing two dimensions**. This arrangement is a fact constellation. Each order item points directly to the customer, purchase date, product and seller. Payments and reviews reuse the customer and purchase date. City and state stay in the customer and seller dimensions. Product category stays in the product dimension. These attributes would require additional lookup tables in a snowflake design.
+Items, payments and reviews share customer and purchase date dimensions. Only items link to products and sellers. This design forms a fact constellation.
 
-The [model guide](model/README.md) shows all 57 columns and eight logical joins. GitHub renders the diagram directly. Open the [Mermaid source](model/olist.mmd) to edit the diagram.
+## Data quality findings
 
-| Table | What one row represents | Key or join rule | Rows |
-|---|---|---|---:|
-| dim_customer | A customer record associated with an order | customer_id is the PK. Use customer_unique_id for repeat buyers. | 99,441 |
-| dim_date | An observed purchase day | date_key is the PK. Days without purchases may be absent. | 634 |
-| dim_product | A product and its category attributes | product_id | 32,951 |
-| dim_seller | A seller and its location | seller_id | 3,095 |
-| fact_order_items | One item line | (order_id, order_item_id) | 112,650 |
-| fact_payments | One payment sequence within an order | (order_id, payment_sequential) | 103,886 |
-| fact_reviews | One order and review pair | (order_id, review_id). Review ID alone repeats. | 99,224 |
+I compared the cleaned CSVs with MySQL by key and field. The initial import was missing rows in three tables. **All seven tables matched after reloading.** Import logs would be needed to identify the cause.
 
-The payment and review pairs are unique in this snapshot. There are no declared fact primary keys. All date relationships refer to purchase day, including the date_key on reviews. Use review_creation_date for review timing.
+| Entity | Previous rows | Current rows | Restored |
+|---|---:|---:|---:|
+| Orders | 96,461 | 99,441 | 2,980 |
+| Products | 32,340 | 32,951 | 611 |
+| Sellers | 309 | 3,095 | 2,786 |
+
+Reloading the data and applying the delivered-order filter raised product sales by **R$2,452.43**. The seller reload restored geographic coverage for 99,508 item lines.
+
+<details>
+<summary>How the corrections affected Q1–Q4</summary>
+
+The previous filter included six canceled orders and missed 23 delivered orders. Restoring R$3,098.61 in delivered sales and excluding R$646.18 in cancellations changed sales from R$13,219,045.68 to R$13,221,498.11.
+
+Q1–Q4 do not use seller geography. Q2 groups blank and missing translations as `unknown`. Q3 uses customer state. Q4 gained ten eligible buyers and retained 905 repeat buyers. No unmatched order headers, duplicate fact key pairs or missing dimension matches remained.
+
+</details>
 
 ## Build order
 
-Start with the [Python preparation guide](../02_cleaning/README.md) to produce the cleaned CSVs. The scripts describe the current warehouse. They create new tables without dropping existing objects. Use an empty MySQL 8 instance for a rebuild. The analysis refresh does not run these scripts.
+Use an empty MySQL 8 instance for a fresh build. The scripts create tables without dropping existing ones. Run the [cleaning notebook](../02_cleaning/README.md) first.
 
-1. Run [01_staging.sql](01_staging.sql). Import the seven cleaned UTF-8 CSVs with headers into their matching tables. Use column names, preserve quoted multiline review fields, and map empty fields to NULL. The source names product_name_lenght and product_description_lenght retain their spelling.
-2. Check the import log. From the repository root, run `MYSQL_LOGIN_PATH=olist_reader python3 03_warehouse/verify_staging.py` with Python 3.10+ and your own MySQL login path. The [read-only check](verify_staging.py) compares every row by key and reports missing, extra and changed records. Resolve differences before step 3. The orders CSV includes 19 columns. Keep missing dates and delivery flags as NULL.
-3. Run [02_dimensions.sql](02_dimensions.sql), [03_facts.sql](03_facts.sql) and [04_marts.sql](04_marts.sql) in order. Each fact uses a left join to the staged order header and flags missing matches.
-4. Run [05_checks.sql](05_checks.sql) before using the [analysis queries](../04_extraction/01_sql). A complete source reload can produce different totals from the historical extracts. Reconcile the differences before replacing those extracts.
+1. Run [01_staging.sql](01_staging.sql) and load the seven UTF-8 CSVs by header name. Preserve quoted multiline reviews and map empty fields to NULL.
+2. Run the [read-only audit](verify_staging.py) from the repository root. Replace `olist_reader` with your MySQL login path. Resolve missing, extra or changed records before proceeding.
+
+   ```sh
+   MYSQL_LOGIN_PATH=olist_reader python3 03_warehouse/verify_staging.py
+   ```
+
+3. Build [dimensions](02_dimensions.sql), [facts](03_facts.sql) and [marts](04_marts.sql) in that order.
+4. Run [05_checks.sql](05_checks.sql) before [extracting results](../04_extraction/01_sql/). Reconcile differences before replacing existing exports.
+
+<details>
+<summary>CSV mapping and import rules</summary>
 
 | Clean file | Staging table | Downstream use |
 |---|---|---|
@@ -39,7 +54,33 @@ Start with the [Python preparation guide](../02_cleaning/README.md) to produce t
 | payments_clean.csv | stg_payments | Payment type, sequence, installments and value |
 | reviews_clean.csv | stg_reviews | Scores, comments and review timestamps |
 
-## Reporting tables
+Keep the 19 order columns, including nullable dates and late flags. Preserve the original spellings `product_name_lenght` and `product_description_lenght`. Each fact uses a left join to the order header and flags missing matches.
+
+Fresh builds normalize category labels in the dimension step. For a warehouse built before that change, run the [one-time update](migrations/normalize_categories.sql) with write access and then [verify the data](05_checks.sql). Both final mismatch counts should equal zero. The update preserves physical measurements and staging. The original marts already grouped blank labels as unknown. See the [data dictionary](data_dictionary.md#missing-category-policy) for scope.
+
+</details>
+
+<details>
+<summary>Table grain and safe joins</summary>
+
+| Table | What one row represents | Key or join rule | Rows |
+|---|---|---|---:|
+| dim_customer | A customer record associated with an order | customer_id is the PK. Use customer_unique_id for repeat buyers. | 99,441 |
+| dim_date | An observed purchase day | date_key is the PK. Days without purchases may be absent. | 634 |
+| dim_product | A product and its category attributes | product_id | 32,951 |
+| dim_seller | A seller and its location | seller_id | 3,095 |
+| fact_order_items | One item line | (order_id, order_item_id) | 112,650 |
+| fact_payments | One payment sequence within an order | (order_id, payment_sequential) | 103,886 |
+| fact_reviews | One order and review pair | (order_id, review_id). Review ID alone repeats. | 99,224 |
+
+The key pairs uniquely identify fact rows in this snapshot. MySQL enforces primary keys on the four dimensions only. All links to `dim_date` use purchase day. Use `review_creation_date` for review timing.
+
+An order with three items and two payment sequences produces six rows in a direct join. Sum item prices and payment values separately by order_id before combining them. For review comparisons, define one review per order or keep the analysis at review grain and exclude additive sales measures. The review mart aggregates items by order and selects one review by creation date, answer timestamp and review ID.
+
+</details>
+
+<details>
+<summary>Six reporting marts and their groupings</summary>
 
 | Mart | Grouping | Interpretation |
 |---|---|---|
@@ -50,28 +91,6 @@ Start with the [Python preparation guide](../02_cleaning/README.md) to produce t
 | mart_seller_performance | Seller ID, city and state | Revenue retains sellers with missing location attributes. |
 | mart_review_performance | Review score | One latest review per delivered order with items and reviews. |
 
-### Joining facts safely
+The marts use delivered orders. Delay averages exclude missing observations.
 
-An order with three items and two payment sequences produces six rows in a direct join. Sum item prices and payment values separately by order_id before combining them. For review comparisons, define one review per order or keep the analysis at review grain and exclude additive sales measures. The review mart aggregates items by order and selects one review by creation date, answer timestamp and review ID.
-
-## Data quality findings
-
-All seven staging tables matched the cleaned exports by key and field after the refresh. The original staging gaps were absent from the downloaded files. The import logs would be needed to identify the precise cause.
-
-| Entity | Previous rows | Current rows | Restored |
-|---|---:|---:|---:|
-| Orders | 96,461 | 99,441 | 2,980 |
-| Products | 32,340 | 32,951 | 611 |
-| Sellers | 309 | 3,095 | 2,786 |
-
-All three facts retain every source row and include order status. No unmatched headers, duplicate composite keys or missing dimension matches remain. The six marts and Q1–Q4 restrict sales to delivered orders. Delay averages exclude missing observations.
-
-### Impact on published results
-
-The old matched-header filter included six canceled orders and missed 23 delivered orders. Restoring R$3,098.61 in delivered sales and excluding R$646.18 in cancellations raised product revenue by R$2,452.43, from R$13,219,045.68 to R$13,221,498.11. Applying only the old filter after reloading would also count pending and canceled sales.
-
-Seller location was missing on 99,508 previously matched lines. The seller correction restores geographic coverage. The Q1–Q4 queries do not join seller geography. Q2 now combines blank and missing translations into a single unknown group. Q3 uses customer state. The Q4 denominator rose by ten buyers while the 90-day return count stayed at 905.
-
-## Category normalization
-
-Fresh builds normalize category labels in the dimension step. For a warehouse built before that change, run the [one-time update](migrations/normalize_categories.sql) with write access and then [verify the data](05_checks.sql). Both final mismatch counts should equal zero. The update preserves physical measurements and staging. The original marts already grouped blank labels as unknown. See the [data dictionary](data_dictionary.md#missing-category-policy) for scope.
+</details>

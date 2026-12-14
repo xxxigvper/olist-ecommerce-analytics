@@ -1,16 +1,15 @@
-# Q3 · Which states contributed most to growth?
+# Q3 · Which states drove sales growth?
 
-[Portfolio](../README.md) · [Analysis code](../04_extraction/02_python/01_q01_q04.py) · [Chart code](../05_visualization/01_scripts/01_q01_q04.py) · [MySQL query](../04_extraction/01_sql/03_state.sql) · [State data](../04_extraction/03_exports/03_state.csv)
+**São Paulo contributed 42.22% of national growth** from H1 2017 to H1 2018. Its active buyer base grew from 5,238 to 17,064 while spending per buyer fell 4.35%.
 
-**São Paulo generated 42.22% of the national increase.** Minas Gerais and Rio de Janeiro each gained about 2,960 active buyers. Minas Gerais added more revenue because its buyers spent more per order while Rio buyers spent less.
+**Test complementary products in São Paulo.** Track incremental spend per eligible buyer and monitor conversion.
 
 ![Five largest state contributions to H1 growth](../05_visualization/02_charts/03_states.svg)
 
-## Did revenue become more concentrated?
+<details>
+<summary>Regional comparison and three-factor decomposition</summary>
 
-São Paulo's share rose from 36.24% to 40.10%. Together, São Paulo, Minas Gerais and Rio de Janeiro contributed **65.87%** of the R$3,554,443.11 national increase. The national total includes declines, including R$1,740.20 in Acre. With only 24 orders in Acre in H1 2017, its change warrants a check of individual large orders before a regional decision.
-
-## Did more buyers shop, or did buyers spend more?
+São Paulo’s sales share rose from 36.24% to 40.10%. São Paulo, Minas Gerais and Rio de Janeiro together accounted for 65.87% of national growth.
 
 | State | Active buyers, 2017 → 2018 | Orders per buyer | AOV (R$) | Revenue gain |
 |---|---:|---:|---:|---:|
@@ -20,7 +19,9 @@ São Paulo's share rose from 36.24% to 40.10%. Together, São Paulo, Minas Gerai
 
 ![Average product spend per buyer in the five largest contributors](../05_visualization/02_charts/03_spending.svg)
 
-Revenue equals active buyers × orders per buyer × AOV. Replacing those factors in that order, starting from H1 2017, gives the following contributions in thousands of BRL. Values use unrounded ratios and are rounded independently for display.
+Minas Gerais and Rio each added about 2,960 active buyers. Spend per buyer rose 7.49% in Minas Gerais and fell 5.34% in Rio. Compare units per order and reweight both states to the same category mix before drawing merchandising conclusions.
+
+**Sales = active buyers × orders per buyer × average order value.** Starting from H1 2017, replace each factor in that order. Contributions in thousands of BRL depend on substitution order and use unrounded values.
 
 | State | Buyer count | Frequency | AOV | Net change |
 |---|---:|---:|---:|---:|
@@ -28,17 +29,8 @@ Revenue equals active buyers × orders per buyer × AOV. Replacing those factors
 | Minas Gerais | +387.6 | −2.8 | +48.3 | +433.0 |
 | Rio de Janeiro | +446.1 | +1.2 | −39.8 | +407.5 |
 
-In São Paulo, spend per buyer fell 4.35% despite the much larger buyer base. In Minas Gerais it rose 7.49%, while in Rio it fell 5.34%. Frequency changed little across all three states. The split depends on the order of substitution and describes the arithmetic of growth.
+Contribution divides a state’s change by the national increase of R$3,554,443.11, including declines. The 27 rows reconcile to national sales and order counts. Buyers are distinct `customer_unique_id` values per state and half-year. They can appear in multiple states. Frequency counts orders, whereas [Q4](04_customer_retention.md) counts distinct dates.
 
-## Decisions to test
+</details>
 
-- In São Paulo, test complementary recommendations and track incremental spend per eligible buyer, with purchase conversion as a guardrail.
-- Compare category mix and units per order in Minas Gerais and Rio. Reweight both states to a common category mix before attributing the difference to merchandising.
-
-## How to read state contributions
-
-Growth contribution divides each state's change in revenue by the national change. A decline gives a negative contribution, so the positive shares can sum to more than 100%. The decomposition separates a larger buyer base from more frequent purchases and larger baskets. Frequency here counts orders per active buyer within a state and half-year. It can include multiple orders on one date.
-
-## Scope and checks
-
-Each period covers delivered orders purchased from January through June. Buyers are distinct customer_unique_id values within a state and period. A buyer can appear in multiple states. Higher active buyer counts do not establish how many customers were newly acquired. The 27 regional rows reconcile to national orders and revenue in each period. [Q4 measures repeat purchases](04_customer_retention.md) using distinct dates rather than order counts.
+[All questions](../README.md#analysis-guide) · [SQL](../04_extraction/01_sql/03_state.sql) · [Python](../04_extraction/02_python/01_q01_q04.py) · [States CSV](../04_extraction/03_exports/03_state.csv) · [Chart code](../05_visualization/01_scripts/01_q01_q04.py)
