@@ -54,6 +54,8 @@ Use delivered orders by purchase date. The snapshot spans September 2016 to Augu
 | Delivery route | Same state, interstate or multi-seller. Late rates exclude missing arrival dates. |
 | Seller group | **Flagged twice** isolates single-seller orders from the 16 high-sales sellers in Q9. Other single-seller orders and multi-seller orders form separate groups. |
 
+**Rate trends.** A single observation produced a 100% late rate in September 2016 and a 100% repeat rate in December 2016. The two rate lines omit periods with fewer than two measured orders or eligible buyers after filtering. KPI cards keep all eligible observations. This display rule does not make small samples reliable.
+
 **Customers.** Filters select first purchases for acquisition and retention. If a buyer has multiple first-day orders, the lowest order ID breaks the tie. A return counts on any later purchase date within 90 days, even outside the selection. Eligibility ends May 2, 2018. Segment sales count all selected orders using the August 30 RFM classification. The payment chart shows mean basket value. Q10 reports medians and percentiles separately.
 
 **Operations.** Q8 ranks and Q9 flags use the full history. The top 533 sellers' share equals their item sales in the selection divided by all selected item sales. The two review charts use the latest response per measured order, first for all responses, then only those at or after receipt.

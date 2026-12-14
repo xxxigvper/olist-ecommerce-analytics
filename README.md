@@ -20,7 +20,7 @@ For late orders, **70% of reviews came in before delivery**. Excluding pre-deliv
 
 [**16 of 103 sellers in the top sales quartile**](06_analysis/09_sellers.md) exceeded the threshold in both samples. I’d review their on-time orders first for recurring product complaints.
 
-[![Tableau Operations dashboard showing late deliveries, low ratings, seller concentration and seller filters](https://public.tableau.com/static/images/Ol/Olist-BrazilianE-CommerceAnalytics/03Operations/1.png)](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations)
+[![Tableau Operations dashboard showing late deliveries, low ratings, seller concentration and seller filters](https://public.tableau.com/views/Olist-BrazilianE-CommerceAnalytics/03Operations.png?:showVizHome=no)](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations)
 
 [Open in Tableau](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · [Review timing](06_analysis/07_reviews.md) · [SQL](04_extraction/01_sql/07_reviews.sql) · [Confidence intervals](04_extraction/03_exports/07_gap.csv)
 

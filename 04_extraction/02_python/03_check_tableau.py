@@ -21,6 +21,15 @@ def main():
         with package.open("Data/Daily.csv") as source:
             df = pd.read_csv(source, parse_dates=["Purchased"])
 
+    dimensions = "Purchased State Route SellerGroup Category Segment Plan DelayBand".split()
+    metrics = (
+        "Orders Revenue Freight LeaderSales NewBuyers Eligible Returned Measured Misses "
+        "Reviews LowScores PostReviews PostLow"
+    ).split()
+    assert df.columns.tolist() == dimensions + metrics
+    assert not df.duplicated(dimensions).any()
+    assert df.Orders.ge(1).all()
+
     controls = ("Purchased", "State", "Category", "Route", "SellerGroup")
     # Use explicit shared filter groups for all five controls.
     expected = {str(i): field for i, field in enumerate(controls, 3)}
@@ -32,14 +41,21 @@ def main():
     param = xml.find("datasources/datasource[@name='Parameters']/column")
     assert [m.get("value").strip('"') for m in param.findall("members/member")] == ["Day", "Week", "Month"]
     assert param.get("value") == '"Month"'
+    source = xml.find("datasources/datasource[@name='federated.daily']")
+    for field, denominator in [("ReturnTrend", "Eligible"), ("LateTrend", "Measured")]:
+        calc = source.find(f"column[@name='[{field}]']/calculation")
+        assert f"SUM([{denominator}]) >= 2" in calc.get("formula")
     for sheet in sheets:
-        filters = sheet.findall("table/view/filter")
+        filters = sheet.findall("table/view/filter[@filter-group]")
         groups = {f.get("filter-group"): f.get("column").split(":")[1] for f in filters}
         assert groups == expected, sheet.get("name")
     for dashboard in dashboards:
         cards = dashboard.findall("zones/zone[@type-v2='filter']")
         assert {card.get("param").split(":")[1] for card in cards} == set(controls)
-        visible = {z.get("name") for z in dashboard.findall("zones/zone") if z.get("name") and not z.get("type-v2")}
+        visible = {
+            z.get("name") for z in dashboard.findall("zones/zone")
+            if z.get("name") and not z.get("type-v2")
+        }
         assert len(visible) == 8 and all(card.get("name") in visible for card in cards)
         assert dashboard.find("zones/zone[@param='[Parameters].[Grain]']") is not None
     assert df["Returned"].le(df["Eligible"]).all()
