@@ -2,7 +2,7 @@
 
 **The median basket was R$110 for installment orders and R$55 for one payment.** Average values were R$170.77 and R$82.24, respectively. Large baskets pull both averages upward, so the median better describes a typical order.
 
-![Product value quartiles for five credit-card installment bands](../../images/10_installments.png)
+![Product value quartiles for five credit-card installment bands](../05_visualization/02_charts/10_installments.png)
 
 | Payments | Orders | P50 | P75 | P90 | P95 |
 |---|---:|---:|---:|---:|---:|
@@ -32,4 +32,4 @@ The median (P50) describes the middle basket, while the mean includes the full i
 
 Aggregate item value and payment records separately before joining by order. The primary comparison includes 71,841 orders with one credit-card payment record and a positive installment count. One record can cover multiple installments. The remaining 24,637 orders consist of 22,173 without a credit card, 2,461 with multiple payment records including a card, two invalid schedules and one missing payment. Together these groups cover all 96,478 delivered orders exactly once.
 
-[SQL](../../sql/analysis/10_installments.sql) · [Payment bands and exclusions](../../data/exports/10_installments.csv) · [Two-group comparison](../../data/exports/10_comparison.csv) · [Category check](../../data/exports/10_category_check.csv) · [Portfolio](../../README.md) · [Analysis code](../../scripts/q05_q10/analyze.py) · [Chart code](../../scripts/q05_q10/charts.py)
+[SQL](../04_extraction/01_sql/10_installments.sql) · [Payment bands and exclusions](../04_extraction/03_exports/10_installments.csv) · [Two-group comparison](../04_extraction/03_exports/10_comparison.csv) · [Category check](../04_extraction/03_exports/10_category_check.csv) · [Portfolio](../README.md) · [Analysis code](../04_extraction/02_python/02_q05_q10.py) · [Chart code](../05_visualization/01_scripts/02_q05_q10.py)

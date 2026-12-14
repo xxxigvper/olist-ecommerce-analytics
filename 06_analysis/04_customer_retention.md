@@ -2,7 +2,7 @@
 
 **The first 30 days accounted for 462 of 905 observed returns within 90 days.** A first-month experiment could reach buyers early, but this timing alone cannot establish whether an incentive would generate additional sales.
 
-![First return by interval](../../images/04_repeat.svg)
+![First return by interval](../05_visualization/02_charts/04_repeat.svg)
 
 | Days since first purchase | First returns in interval | Cumulative buyers | Cumulative rate |
 |---|---:|---:|---:|
@@ -35,6 +35,6 @@ Randomize first-time buyers after their first order into a complementary-product
 - Use the first observed date in the available history. Include dates through May 2, 2018 so each buyer has 90 days of follow-up through July 31, 2018. Exclude partial August.
 - Use delivered orders with matched headers. Earlier purchases outside the dataset and missing orders can affect who appears to be a first-time buyer.
 
-[Portfolio](../../README.md) · [Analysis code](../../scripts/q01_q04/analyze.py) · [Chart code](../../scripts/q01_q04/charts.py)
+[Portfolio](../README.md) · [Analysis code](../04_extraction/02_python/01_q01_q04.py) · [Chart code](../05_visualization/01_scripts/01_q01_q04.py)
 
-[Window query](../../sql/analysis/04_repeat.sql) · [Window extract](../../data/exports/04_repeat.csv) · [Monthly cohort query](../../sql/analysis/04_cohorts.sql) · [Monthly cohort extract](../../data/exports/04_cohorts.csv)
+[Window query](../04_extraction/01_sql/04_repeat.sql) · [Window extract](../04_extraction/03_exports/04_repeat.csv) · [Monthly cohort query](../04_extraction/01_sql/04_cohorts.sql) · [Monthly cohort extract](../04_extraction/03_exports/04_cohorts.csv)

@@ -1,12 +1,12 @@
 # Data dictionary
 
-[Portfolio](../../README.md) · [KPI dictionary](kpi_dictionary.md) · [Model](../../model/olist.dbml) · [Warehouse guide](../../sql/warehouse/README.md)
+[Portfolio](../README.md) · [KPI dictionary](../06_analysis/kpi_dictionary.md) · [Model](model/olist.dbml) · [Warehouse guide](README.md)
 
-The [Olist source](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) contains nine files. The [notebook](../../notebook/data_cleansing.ipynb) merges the category lookup into products. Geolocation remains a separate local export because joining repeated coordinates by ZIP prefix would multiply sales. The other seven exports populate staging. All money is in BRL. Timestamps retain source clock time.
+The [Olist source](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) contains nine files. The [notebook](../02_cleaning/data_cleansing.ipynb) merges the category lookup into products. Geolocation remains a separate local export because joining repeated coordinates by ZIP prefix would multiply sales. The other seven exports populate staging. All money is in BRL. Timestamps retain source clock time.
 
 ## Staging and source fields
 
-[SQL types and column order](../../sql/warehouse/01_staging.sql) · [CSV checks](../../sql/warehouse/verify_staging.py)
+[SQL types and column order](01_staging.sql) · [CSV checks](verify_staging.py)
 
 | Table | One row per | Key | Fields and meaning |
 |---|---|---|---|
@@ -41,7 +41,7 @@ The [Olist source](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) 
 | fact_payments | One order_id and payment_sequential pair. date_key refers to purchase. |
 | fact_reviews | One order_id and review_id pair. date_key refers to purchase. Q7 and Q9 select one review per order. |
 
-All three facts retain all statuses. is_missing_order_info equals 1 if the staged order header is absent. Aggregate facts to order level before combining payments, reviews and sales. The eight model links are logical joins. [Validation SQL](../../sql/warehouse/05_checks.sql) checks coverage.
+All three facts retain all statuses. is_missing_order_info equals 1 if the staged order header is absent. Aggregate facts to order level before combining payments, reviews and sales. The eight model links are logical joins. [Validation SQL](05_checks.sql) checks coverage.
 
 ### Missing category policy
 
@@ -49,7 +49,7 @@ Staging preserves 610 missing Portuguese labels. A further 13 products lack tran
 
 ## Reporting marts
 
-All six marts use delivered orders. For metric formulas see the [KPI dictionary](kpi_dictionary.md).
+All six marts use delivered orders. For metric formulas see the [KPI dictionary](../06_analysis/kpi_dictionary.md).
 
 | Table | Grain | Interpretation |
 |---|---|---|
@@ -60,4 +60,4 @@ All six marts use delivered orders. For metric formulas see the [KPI dictionary]
 | mart_review_performance | Latest review score | One reviewed order per observation after item aggregation. |
 | mart_seller_performance | Seller × seller location | Each seller receives its own item sales. Averages weight lines. |
 
-The [analysis guide](../../README.md#analysis-guide) maps each question to its SQL and exported tables. Order-level and buyer-level intermediate records stay local.
+The [analysis guide](../README.md#analysis-guide) maps each question to its SQL and exported tables. Order-level and buyer-level intermediate records stay local.

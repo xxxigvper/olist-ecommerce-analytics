@@ -32,7 +32,7 @@ class Chart:
     def save(self, name):
         svg = '\n'.join(self.parts + ['</g></svg>'])
         ElementTree.fromstring(svg)
-        Path('images', name + '.svg').write_text(svg + '\n')
+        Path('05_visualization/02_charts', name + '.svg').write_text(svg + '\n')
 
 
 def trend(months):
@@ -151,13 +151,13 @@ def bars(name,title,subtitle,items):
     svg.append('</g></svg>')
     doc=''.join(svg)
     ET.fromstring(doc)
-    Path('images/'+name+'.svg').write_text(doc)
+    Path('05_visualization/02_charts/'+name+'.svg').write_text(doc)
 
 if __name__ == '__main__':
     import csv
 
     def load(name):
-        with Path('data/exports',name+'.csv').open(newline='', encoding='utf-8') as f:
+        with Path('04_extraction/03_exports',name+'.csv').open(newline='', encoding='utf-8') as f:
             return list(csv.DictReader(f))
 
     months, cats, states, repeat = map(load, (

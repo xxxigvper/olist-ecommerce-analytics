@@ -1,10 +1,10 @@
 # Q1 · What drove monthly sales and GMV?
 
-[Portfolio](../../README.md) · [Analysis code](../../scripts/q01_q04/analyze.py) · [Chart code](../../scripts/q01_q04/charts.py) · [MySQL query](../../sql/analysis/01_monthly.sql) · [Monthly data](../../data/exports/01_monthly.csv)
+[Portfolio](../README.md) · [Analysis code](../04_extraction/02_python/01_q01_q04.py) · [Chart code](../05_visualization/01_scripts/01_q01_q04.py) · [MySQL query](../04_extraction/01_sql/01_monthly.sql) · [Monthly data](../04_extraction/03_exports/01_monthly.csv)
 
 **Higher order volume accounted for the entire sales increase.** Product revenue rose R$3.55 million between the first halves of 2017 and 2018. Lower average order value offset R$145,505 of the gain. For capacity planning, the order count and the timing of demand matter as much as the sales total.
 
-![Monthly product sales and GMV from January 2017 to July 2018](../../images/01_sales.svg)
+![Monthly product sales and GMV from January 2017 to July 2018](../05_visualization/02_charts/01_sales.svg)
 
 ## What happened in November?
 

@@ -17,7 +17,7 @@ plt.rcParams.update({'font.size':12, 'text.color':NAVY, 'axes.labelcolor':MUTED,
 
 
 def read(name):
-    return pd.read_csv(Path('data/exports',name+'.csv'))
+    return pd.read_csv(Path('04_extraction/03_exports',name+'.csv'))
 
 
 def canvas(title, sub, left=.21, height=5.6):
@@ -32,7 +32,7 @@ def canvas(title, sub, left=.21, height=5.6):
 
 def finish(fig, name, note):
     fig.text(.045,.042,note,color=MUTED,fontsize=10.5)
-    fig.savefig('images/'+name+'.png',dpi=160)
+    fig.savefig('05_visualization/02_charts/'+name+'.png',dpi=160)
     plt.close(fig)
 
 

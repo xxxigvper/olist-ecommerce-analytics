@@ -3,12 +3,12 @@ import csv
 import json
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1]
-page = root / 'dashboard/index.html'
+root = Path(__file__).resolve().parents[2]
+page = root / '05_visualization/03_dashboard/index.html'
 payload = {}
 for name in ('01_monthly', '02_category', '03_state', '04_repeat', '05_rfm',
              '06_delivery', '07_reviews', '08_concentration', '09_matrix', '10_installments'):
-    with (root / 'data/exports' / (name + '.csv')).open(encoding='utf-8', newline='') as f:
+    with (root / '04_extraction/03_exports' / (name + '.csv')).open(encoding='utf-8', newline='') as f:
         rows = list(csv.DictReader(f))
     if not rows:
         raise ValueError(name)

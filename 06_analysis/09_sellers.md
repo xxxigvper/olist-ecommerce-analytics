@@ -2,7 +2,7 @@
 
 **Start with 16 sellers that crossed the low-rating threshold in both response windows.** Together they generated R$1,128,253.89 in single-seller sales. Review their complaints before assigning responsibility. Ratings can reflect delivery, product quality or the platform experience.
 
-![Four seller groups by revenue and evidence of elevated low scores](../../images/09_matrix.png)
+![Four seller groups by revenue and evidence of elevated low scores](../05_visualization/02_charts/09_matrix.png)
 
 ## Why use a matrix?
 
@@ -27,8 +27,8 @@ For seller rank 5, 240 reviews were low and only 89 orders were late. Even if ev
 1. Exclude 1,275 multi-seller orders because an order-level rating cannot identify the responsible seller. The remaining 95,203 orders account for R$12,952,867.35. Adding R$268,630.76 of shared-order sales reconciles to Q8.
 2. Require 50 reviews per seller to reduce noise. This leaves 411 sellers and 71,399 orders. High revenue starts at their P75 of R$21,465.27, based on all single-seller sales including unreviewed orders.
 3. Flag a seller when the lower endpoint of the 95% Wilson interval for its 1–2 star rate exceeds the pooled rate of 12.63%. Each eligible seller falls into one of four mutually exclusive cells. An unflagged result can reflect limited evidence.
-4. Hold seller membership and revenue fixed. Recalculate the pooled benchmark using only post-receipt answers (9.21%). Require 50 such answers before assigning a second flag. Filter the [screen](../../data/exports/09_seller_screen.csv) to High and both flags. Rank is the full-sales rank from Q8 and can be matched to the local SQL result.
+4. Hold seller membership and revenue fixed. Recalculate the pooled benchmark using only post-receipt answers (9.21%). Require 50 such answers before assigning a second flag. Filter the [screen](../04_extraction/03_exports/09_seller_screen.csv) to High and both flags. Rank is the full-sales rank from Q8 and can be matched to the local SQL result.
 
 The minimum sample and quartile are screening choices. The benchmark includes each seller, repeated comparisons have no multiplicity correction and product mix varies. Use the shortlist for investigation, never as an automatic penalty.
 
-[Attribution SQL](../../sql/analysis/09_attribution.sql) · [Reviews](../../sql/analysis/07_reviews.sql) · [Ranks](../../sql/analysis/08_sellers.sql) · [Matrix](../../data/exports/09_matrix.csv) · [Portfolio](../../README.md) · [Analysis code](../../scripts/q05_q10/analyze.py) · [Chart code](../../scripts/q05_q10/charts.py)
+[Attribution SQL](../04_extraction/01_sql/09_attribution.sql) · [Reviews](../04_extraction/01_sql/07_reviews.sql) · [Ranks](../04_extraction/01_sql/08_sellers.sql) · [Matrix](../04_extraction/03_exports/09_matrix.csv) · [Portfolio](../README.md) · [Analysis code](../04_extraction/02_python/02_q05_q10.py) · [Chart code](../05_visualization/01_scripts/02_q05_q10.py)

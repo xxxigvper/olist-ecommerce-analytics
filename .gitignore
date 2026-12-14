@@ -6,6 +6,9 @@ clean_data/
 __pycache__/
 .ipynb_checkpoints/
 
-/data/raw/
-/data/processed/
+/01_source/raw/
+/02_cleaning/processed/
 .venv/
+
+/03_warehouse/local/
+/.kiro/
