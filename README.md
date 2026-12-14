@@ -22,7 +22,7 @@ The dashboard has three views. Compare sales periods in **Overview**, switch bet
 |---|---|---|
 | Plan fulfillment capacity | São Paulo accounted for [42.22% of the H1 increase](docs/analysis/03_geographic_analysis.md). | Plan staffing around order peaks and monitor dispatch times. |
 | Test a return campaign | [905 of 69,406 buyers](docs/analysis/04_customer_retention.md) returned within 90 days. A [high-spend segment inactive for over 90 days](docs/analysis/05_rfm.md) generated 47.57% of sales. | Randomize a reminder and measure incremental margin per assigned buyer. |
-| Investigate delivery routes | Deliveries taking over 29.15 days ([5.08% of measured orders])(docs/analysis/06_delivery.md) accounted for 57.64% of late deliveries. | Start with interstate deliveries promised in 22–28 days, which missed 2,460 promises. |
+| Investigate delivery routes | Deliveries taking over 29.15 days ([5.08% of measured orders](docs/analysis/06_delivery.md)) accounted for 57.64% of late deliveries. | Start with interstate deliveries promised in 22–28 days, which missed 2,460 promises. |
 | Review seller service | [16 high-revenue sellers](docs/analysis/09_sellers.md) crossed the low-rating threshold in both response windows. | Sample complaints and separate logistics issues from product issues before intervening. |
 
 ## Data pipeline
@@ -118,7 +118,7 @@ python3 scripts/q05_q10/charts.py
 python3 scripts/build_dashboard.py
 ```
 
-Percentages in the CSVs use percentage points, so 1.30 means 1.30%. Review the written findings and chart annotations after changing the source snapshot.
+The CSVs store 1.30% as 1.30. Review the written findings and chart annotations after changing the source snapshot. The build script refreshes both the offline HTML and the overview image. GitHub Pages serves only `index.html` from the root of `gh-pages`. When the dashboard changes, publish the rebuilt HTML there as a separate commit.
 
 
 ## Limitations and next steps
