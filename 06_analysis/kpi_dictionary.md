@@ -48,7 +48,7 @@ Use delivered orders by purchase date. The snapshot spans September 2016 to Augu
 | Control | Effect |
 |---|---|
 | View by | Day, Monday-start week or calendar month. Changes trend granularity only. |
-| Purchase from / Purchase to | Inclusive date range. The first and last buckets may be partial. No sales are imputed for missing dates. |
+| Purchase from / Purchase to | Select or enter both dates, inclusive, within 15 September 2016 to 29 August 2018. The first and last buckets may be partial. No sales are imputed for missing dates. |
 | Customer state | Shipping destination. The chart groups smaller states, but the filter lists all 27. |
 | Basket category | Seven leading categories, other categories and mixed baskets. Q2 allocates each item separately. |
 | Delivery route | Same state, interstate or multi-seller. Late rates exclude missing arrival dates. |
@@ -56,7 +56,7 @@ Use delivered orders by purchase date. The snapshot spans September 2016 to Augu
 
 **Reading the cards.** The number covers the selected dates. The small line shows the same metric by day, week or month. Arrows compare the entire selection with the immediately preceding span of the same length, with identical dimension filters. April 1–30, 2018 compares with March 2–31, 2018. Counts, currency and order value show relative change. Rates and shares show percentage points (pp). An upward arrow means a higher value, which can be unfavorable for delays and low ratings.
 
-If the earlier window starts before the dataset, the card shows trend frequency instead. A missing baseline or a zero denominator cannot support a relative change. Comparisons of eligible buyers, repeat buyers and repeat rates stop after May 2, 2018 to avoid comparing incomplete follow-up with complete cohorts.
+If the earlier window starts before the dataset or the selection ends after the dataset, the card shows trend frequency instead. A missing baseline or a zero denominator cannot support a relative change. Comparisons of eligible buyers, repeat buyers and repeat rates stop after May 2, 2018 to avoid comparing incomplete follow-up with complete cohorts.
 
 **Rate trends.** A single observation produced a 100% late rate in September 2016 and a 100% repeat rate in December 2016. The two rate lines omit periods with fewer than two measured orders or eligible buyers after filtering. KPI cards keep all eligible observations. This display rule does not make small samples reliable.
 

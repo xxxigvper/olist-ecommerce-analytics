@@ -2,7 +2,7 @@
 
 I analyzed **96,478 delivered orders** (R$13.22M in product sales) to explain growth and identify sellers who needed a service review.
 
-**Tableau Public** · [Sales](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) · [Customers](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/02Customers) · [Operations](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · [All 10 analyses](#analysis-guide)
+**Tableau Public** · [Data Dictionary](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/00DataDictionary) · [Sales](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/01Sales) · [Customers](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/02Customers) · [Operations](https://public.tableau.com/app/profile/tri.nguyen1201/viz/Olist-BrazilianE-CommerceAnalytics/03Operations) · [All 10 analyses](#analysis-guide)
 
 **Try it** · In Sales, set **View by** to **Day** and select April 1–30, 2018. Sales rose **6.5%** against the preceding 30 days. Open **03 Operations** to see how delivery changed. Use **Revert** to reset.
 
@@ -12,7 +12,7 @@ I analyzed **96,478 delivered orders** (R$13.22M in product sales) to explain gr
 | **Python · pandas** | Cleaned nine CSVs and detected 2,786 missing seller records in MySQL. | [Notebook](02_cleaning/data_cleansing.ipynb) · [Audit](03_warehouse/README.md#data-quality-findings) |
 | **Data modeling** | Built three fact tables with shared customer and date dimensions. | [ER diagram](03_warehouse/model/README.md#entity-relationships) · [SQL](03_warehouse/03_facts.sql) |
 | **Statistical analysis** | Flagged sellers with unusually high 1–2 star rates using Wilson intervals. | [Python](04_extraction/02_python/02_q05_q10.py) · [Seller results](04_extraction/03_exports/09_seller_screen.csv) |
-| **Tableau** | Built three dashboards with shared filters, 12 charts and 12 KPI cards with trends and period comparisons. | [Workbook](https://github.com/xxxigvper/olist-ecommerce-analytics/raw/refs/heads/main/05_visualization/Olist.twbx) |
+| **Tableau** | Built a KPI dictionary and three dashboards with shared filters, 12 charts and 12 KPI cards with trends and period comparisons. | [Workbook](https://github.com/xxxigvper/olist-ecommerce-analytics/raw/refs/heads/main/05_visualization/Olist.twbx) |
 
 ## Which sellers need a closer look?
 
@@ -54,7 +54,7 @@ flowchart TD
     E --> F
     F --> H[16 aggregate CSVs]
     F --> K[Daily MySQL aggregates]
-    K --> I[3 Tableau dashboards]
+    K --> I[Data Dictionary and 3 Tableau dashboards]
     H --> J[Findings and recommendations]
     I --> J
 ```
@@ -82,7 +82,7 @@ erDiagram
 <details>
 <summary>Rebuild the extracts and open the Tableau workbook</summary>
 
-Open [Olist.twbx](05_visualization/Olist.twbx) in Tableau to explore all 12 charts offline. Choose **Day**, **Week** or **Month** for the trend lines. Set the purchase date range, customer state, basket category, delivery route and seller group to filter all three tabs. [Metric definitions](06_analysis/kpi_dictionary.md#tableau-filters) explain which cohorts stay fixed.
+Open [Olist.twbx](05_visualization/Olist.twbx) in Tableau to explore all 12 charts offline. Choose **Day**, **Week** or **Month** for the trend lines. Click **Purchase from** and **Purchase to** to choose dates from a calendar or type them directly. Dates, customer state, basket category, delivery route and seller group filter all three analysis tabs. [Metric definitions](06_analysis/kpi_dictionary.md#tableau-filters) explain which cohorts stay fixed.
 
 To rebuild the 16 CSVs, follow the [cleaning](02_cleaning/README.md) and [warehouse](03_warehouse/README.md#build-order) guides. From the repository root, use Python 3.11 and the MySQL 8 client. Replace `olist_reader` with your read-only login path for `olist_ecommerce`.
 

@@ -35,7 +35,7 @@ def main():
     expected = {str(i): field for i, field in enumerate(controls, 4)}
     sheets = xml.findall("worksheets/worksheet")
     dashboards = xml.findall("dashboards/dashboard")
-    assert len(sheets) == 48 and len(dashboards) == 3
+    assert len(sheets) == 48 and len(dashboards) == 4
     hidden = xml.findall("windows/window[@class='worksheet'][@hidden='true']")
     assert {w.get("name") for w in hidden} == {w.get("name") for w in sheets}
     param = xml.find("datasources/datasource[@name='Parameters']/column")
@@ -55,12 +55,22 @@ def main():
         assert (period is None) == comparison
         if not comparison:
             assert period.find("groupfilter").get("member") == '"Keep"'
-    pages = ["01 Sales", "02 Customers", "03 Operations"]
+    pages = ["00 Data Dictionary", "01 Sales", "02 Customers", "03 Operations"]
     assert [db.get("name") for db in dashboards] == pages
     windows = xml.findall("windows/window[@class='dashboard']")
     ids = {w.get("name"): w.find("simple-id").get("uuid") for w in windows}
-    assert len(set(ids.values())) == 3
+    assert len(set(ids.values())) == len(pages)
+    assert list(ids) == pages and windows[0].get("maximized") == "true"
+    dates = xml.findall("datasources/datasource[@name='Parameters']/column[@datatype='date']")
+    assert [d.get("value") for d in dates] == ["#2016-09-15#", "#2018-08-29#"]
+    assert all(d.get("param-domain-type") == "any" and d.find("range") is None for d in dates)
+    definitions = {r.text for r in dashboards[0].findall("zones/zone/formatted-text/run")}
+    labels = {s.get("name").split(" - ", 1)[1][:-11] for s in sheets if s.get("name").endswith(" comparison")}
+    assert len(labels) == 12 and labels <= definitions
     for dashboard in dashboards:
+        actions = [b.get("action") for b in dashboard.findall("zones/zone/button")]
+        assert actions == [f'tabdoc:goto-sheet window-id="{ids[page]}"' for page in pages]
+    for dashboard in dashboards[1:]:
         cards = dashboard.findall("zones/zone[@type-v2='filter']")
         assert {card.get("param").split(":")[1] for card in cards} == set(controls)
         visible = {
@@ -72,8 +82,7 @@ def main():
         assert [c.get("param") for c in params] == [
             "[Parameters].[Grain]", "[Parameters].[From]", "[Parameters].[To]"
         ]
-        actions = [b.get("action") for b in dashboard.findall("zones/zone/button")]
-        assert actions == [f'tabdoc:goto-sheet window-id="{ids[page]}"' for page in pages]
+        assert all(c.get("mode") == "type_in" for c in params[1:])
         assert sum(n.endswith(" trend") for n in visible) == 4
         assert sum(n.endswith(" comparison") for n in visible) == 4
 
