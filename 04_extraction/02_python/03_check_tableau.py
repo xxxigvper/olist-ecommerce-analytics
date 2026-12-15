@@ -30,12 +30,12 @@ def main():
     assert not df.duplicated(dimensions).any()
     assert df.Orders.ge(1).all()
 
-    controls = ("Purchased", "State", "Category", "Route", "SellerGroup")
-    # Use explicit shared filter groups for all five controls.
-    expected = {str(i): field for i, field in enumerate(controls, 3)}
+    controls = ("State", "Category", "Route", "SellerGroup")
+    # Use explicit shared filter groups for the four dimensions. Date parameters also reach the prior period.
+    expected = {str(i): field for i, field in enumerate(controls, 4)}
     sheets = xml.findall("worksheets/worksheet")
     dashboards = xml.findall("dashboards/dashboard")
-    assert len(sheets) == 24 and len(dashboards) == 3
+    assert len(sheets) == 48 and len(dashboards) == 3
     hidden = xml.findall("windows/window[@class='worksheet'][@hidden='true']")
     assert {w.get("name") for w in hidden} == {w.get("name") for w in sheets}
     param = xml.find("datasources/datasource[@name='Parameters']/column")
@@ -45,10 +45,21 @@ def main():
     for field, denominator in [("ReturnTrend", "Eligible"), ("LateTrend", "Measured")]:
         calc = source.find(f"column[@name='[{field}]']/calculation")
         assert f"SUM([{denominator}]) >= 2" in calc.get("formula")
+    # The change labels need both time windows. The other views only use the selection.
     for sheet in sheets:
         filters = sheet.findall("table/view/filter[@filter-group]")
         groups = {f.get("filter-group"): f.get("column").split(":")[1] for f in filters}
         assert groups == expected, sheet.get("name")
+        period = sheet.find("table/view/filter[@column='[federated.daily].[none:InRange:nk]']")
+        comparison = sheet.get("name").endswith(" comparison")
+        assert (period is None) == comparison
+        if not comparison:
+            assert period.find("groupfilter").get("member") == '"Keep"'
+    pages = ["01 Sales", "02 Customers", "03 Operations"]
+    assert [db.get("name") for db in dashboards] == pages
+    windows = xml.findall("windows/window[@class='dashboard']")
+    ids = {w.get("name"): w.find("simple-id").get("uuid") for w in windows}
+    assert len(set(ids.values())) == 3
     for dashboard in dashboards:
         cards = dashboard.findall("zones/zone[@type-v2='filter']")
         assert {card.get("param").split(":")[1] for card in cards} == set(controls)
@@ -56,8 +67,23 @@ def main():
             z.get("name") for z in dashboard.findall("zones/zone")
             if z.get("name") and not z.get("type-v2")
         }
-        assert len(visible) == 8 and all(card.get("name") in visible for card in cards)
-        assert dashboard.find("zones/zone[@param='[Parameters].[Grain]']") is not None
+        assert len(visible) == 16 and all(card.get("name") in visible for card in cards)
+        params = dashboard.findall("zones/zone[@type-v2='paramctrl']")
+        assert [c.get("param") for c in params] == [
+            "[Parameters].[Grain]", "[Parameters].[From]", "[Parameters].[To]"
+        ]
+        actions = [b.get("action") for b in dashboard.findall("zones/zone/button")]
+        assert actions == [f'tabdoc:goto-sheet window-id="{ids[page]}"' for page in pages]
+        assert sum(n.endswith(" trend") for n in visible) == 4
+        assert sum(n.endswith(" comparison") for n in visible) == 4
+
+    # 1–30 April vs 2–31 March. Both windows include 30 days.
+    current = df[df.Purchased.between("2018-04-01", "2018-04-30")].sum(numeric_only=True)
+    prior = df[df.Purchased.between("2018-03-02", "2018-03-31")].sum(numeric_only=True)
+    match([current.Orders, prior.Orders], [6798, 6735])
+    match((current.Revenue / prior.Revenue - 1) * 100, 6.4626)
+    match((current.Misses / current.Measured - prior.Misses / prior.Measured) * 100, -14.1624)
+    match((current.Returned / current.Eligible - prior.Returned / prior.Eligible) * 100, 0.3081)
     assert df["Returned"].le(df["Eligible"]).all()
     assert df["Eligible"].le(df["NewBuyers"]).all()
     assert df["Misses"].le(df["Measured"]).all()
